@@ -5,6 +5,7 @@ import { FilmChapters } from "@/components/film/FilmChapters";
 import { ServiceSelector } from "@/components/ServiceSelector";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
+import { FleetShowcase } from "@/components/FleetShowcase";
 import { SectionLabel } from "@/components/SectionLabel";
 import { CallButton } from "@/components/CallButton";
 import { Arrow } from "@/components/Button";
@@ -162,10 +163,12 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
+      <FleetShowcase index="04" />
+
       <section aria-labelledby="faq-title" className="border-t border-line bg-carbon py-24 md:py-32">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionLabel index="04">KKK</SectionLabel>
+            <SectionLabel index="05">KKK</SectionLabel>
             <h2 id="faq-title" className="display mt-6 text-[clamp(2.4rem,5vw,4rem)]">
               Korduma kippuvad küsimused
             </h2>

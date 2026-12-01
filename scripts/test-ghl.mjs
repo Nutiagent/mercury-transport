@@ -50,6 +50,14 @@ for (const w of [390, 768, 1440]) {
   check("hero film paused off screen", await p.evaluate((s) => document.querySelector(s).paused, hv));
   check("header turns solid on scroll", await p.evaluate(() => document.querySelector("header").classList.contains("backdrop-blur-xl")));
   await p.screenshot({ path: `${out}/chapters.png` });
+  // fleet pins
+  await p.locator("[data-fleet]").scrollIntoViewIfNeeded();
+  await p.locator("[data-fleet-pin='0']").first().click();
+  check("fleet: pin opens its card", (await p.locator("[data-fleet-panel]:not([hidden]) h3").innerText()).includes("Volvo"));
+  await p.locator("[data-fleet-tab='3']").click();
+  check("fleet: tab opens its card", (await p.locator("[data-fleet-panel]:not([hidden]) h3").innerText()).includes("Jeep") && (await p.locator("[data-fleet-panel]:not([hidden])").count()) === 1);
+  await p.waitForTimeout(2000);
+  check("fleet: photos load", await p.evaluate(() => [...document.querySelectorAll("[data-fleet] img")].filter((i) => i.offsetParent).every((i) => i.complete && i.naturalWidth > 0)));
   await p.close();
 }
 // Mobile menu

@@ -190,7 +190,36 @@
     });
   }
 
-  function init() { header(); filmHero(); chapters(); tabs(); }
+
+  /* ---------- Fleet: pins on the line-up photo + vehicle cards ---------- */
+  function fleet() {
+    document.querySelectorAll("[data-fleet]").forEach(function (root) {
+      var pins = [].slice.call(root.querySelectorAll("[data-fleet-pin]"));
+      var tabs = [].slice.call(root.querySelectorAll("[data-fleet-tab]"));
+      var panels = [].slice.call(root.querySelectorAll("[data-fleet-panel]"));
+      var set = function (i) {
+        pins.forEach(function (p) {
+          var on = Number(p.dataset.fleetPin) === i;
+          p.setAttribute("aria-pressed", String(on));
+          swap(p, "bg-ink/75 text-bone border-bone/40", "bg-signal text-ink border-signal scale-110", on);
+        });
+        tabs.forEach(function (t) {
+          var on = Number(t.dataset.fleetTab) === i;
+          t.setAttribute("aria-pressed", String(on));
+          swap(t, "border-line text-steel-2", "border-signal text-bone", on);
+        });
+        panels.forEach(function (p) { p.hidden = Number(p.dataset.fleetPanel) !== i; });
+      };
+      pins.forEach(function (p) {
+        var i = Number(p.dataset.fleetPin);
+        p.addEventListener("click", function () { set(i); });
+        p.addEventListener("mouseenter", function () { set(i); });
+      });
+      tabs.forEach(function (t) { t.addEventListener("click", function () { set(Number(t.dataset.fleetTab)); }); });
+    });
+  }
+
+  function init() { header(); filmHero(); chapters(); tabs(); fleet(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

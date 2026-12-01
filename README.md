@@ -128,7 +128,8 @@ The mobile crop assumes a 1920×1080 master. Adjust the `crop` values for other 
 
 | Asset | Source | Licence |
 | --- | --- | --- |
-| Brand film and every file in `public/media/` | Supplied by the owner. The file name suggests it was generated with Higgsfield AI. | **Owner must confirm the usage rights** (see below) |
+| Fleet photos (`public/media/photos/`) | Taken by the owner, supplied 1 Dec 2026. Cropped, colour-graded and stripped of metadata. | Owned by the company |
+| Brand film and every file in `public/media/` (except `photos/`) | Supplied by the owner. The file name suggests it was generated with Higgsfield AI. | **Owner must confirm the usage rights** (see below) |
 | `og.jpg` | Screenshot of the film hero | Same as the film |
 | 3D truck, excavator, road and wordmark textures | Built procedurally in code for this project | Owned by the project |
 | 3D hero stills (`public/images/`) | Rendered from the 3D scene | Owned by the project |
@@ -163,6 +164,7 @@ The site publishes no testimonials, statistics, certifications, partner logos or
 8. **Privacy page (`/privaatsus`):** a lawyer or the owner should review it. In particular: the retention period, the hosting provider's name and location, Resend as a processor (US-based, transfer basis), and whether the owner wants a named contact person.
 9. **Production domain** for `NEXT_PUBLIC_SITE_URL`.
 10. **Brand film rights:** confirm that the company may use the film commercially on the web (check the generator's plan or licence terms if it is AI-generated).
+12. **Fleet section (`src/content/fleet.ts`):** the models and counts were read from the owner's photos of 1 Dec 2026: Volvo FM with a crane ×1, MAN TGL ×1, MAN TGX + DAF XF with ramps ×4, and Jeep + TIKI trailer ×3. Confirm them, and add capacities if they should be published. The DAF still has its previous owner's "Diebel" livery.
 11. **Film content vs. real fleet:** the film shows generic vehicles. If it is AI-generated, it does not show the company's actual trucks. Confirm the owner is happy for it to stand in for the fleet, or replace it with real footage later (re-encode commands above).
 
 ## Checks run

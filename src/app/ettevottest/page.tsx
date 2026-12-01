@@ -8,6 +8,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { formatAddress, site } from "@/config/site";
 import { services } from "@/content/services";
 import { sceneById } from "@/content/media";
+import { photos } from "@/content/fleet";
+import { FleetShowcase } from "@/components/FleetShowcase";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -52,8 +54,8 @@ export default function AboutPage() {
         }
         lead="Mercury Transport on Tallinnas tegutsev puksiirabi- ja veoettevõte. Toome teele jäänud sõidukid ära ning veame autosid, ehitustehnikat ja muid veoseid üle kogu Eesti."
         crumbs={[{ href: "/ettevottest", label: "Ettevõttest" }]}
-        image={sceneById("road").still}
-        imageAlt={sceneById("road").alt}
+        image={photos.lineup.src}
+        imageAlt={photos.lineup.alt}
       />
 
       {/* Editorial statement */}
@@ -102,10 +104,12 @@ export default function AboutPage() {
       </section>
 
       {/* What we do + company record */}
+      <FleetShowcase index="03" />
+
       <section className="bg-ink py-24 md:py-32">
         <div className="wrap grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionLabel index="03">Teenused</SectionLabel>
+            <SectionLabel index="04">Teenused</SectionLabel>
             <ul className="mt-8 border-t border-line">
               {services.map((s) => (
                 <li key={s.slug} className="border-b border-line">

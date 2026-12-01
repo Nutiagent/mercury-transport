@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
-import { ServiceGlyph } from "@/components/ServiceGlyph";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
 import { CallButton } from "@/components/CallButton";
@@ -10,7 +10,7 @@ import { Arrow, LinkButton } from "@/components/Button";
 import { SectionLabel } from "@/components/SectionLabel";
 import { JsonLd } from "@/components/JsonLd";
 import { serviceBySlug, services } from "@/content/services";
-import { sceneById, serviceScene } from "@/content/media";
+import { fleet, serviceVehicle, servicePhoto } from "@/content/fleet";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
 export const dynamicParams = false;
@@ -37,6 +37,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   const others = services.filter((o) => o.slug !== s.slug);
   const quoteHref = `/kontakt?teenus=${s.slug}#paring`;
+  const vehicle = fleet.find((v) => v.id === serviceVehicle[s.slug])!;
 
   return (
     <>
@@ -44,8 +45,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         label={`Teenus ${s.code}${s.urgent ? " · 24/7" : ""}`}
         title={s.title}
         lead={s.lead}
-        image={sceneById(serviceScene[s.slug]).still}
-        imageAlt={sceneById(serviceScene[s.slug]).alt}
+        image={servicePhoto[s.slug].src}
+        imageAlt={servicePhoto[s.slug].alt}
         crumbs={[
           { href: "/teenused", label: "Teenused" },
           { href: `/teenused/${s.slug}`, label: s.shortTitle },
@@ -75,12 +76,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="bg-ink py-20 md:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-12">
           <figure className="lg:col-span-7">
-            <div className="brushed border border-line p-4 sm:p-8">
-              <ServiceGlyph kind={s.glyph} className="w-full text-bone" title={`Tehniline joonis: ${s.title}`} />
+            <div className="relative aspect-[4/3] overflow-hidden border border-line bg-carbon">
+              <Image src={vehicle.photo.src} alt={vehicle.photo.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
             </div>
-            <figcaption className="label mt-4 flex justify-between text-steel">
-              <span>Fig. {s.code} · Platvormvedu</span>
-              <span>Mercury Transport</span>
+            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <span className="label text-steel">
+                Sellega tuleme · <span className="text-bone">{vehicle.name}</span> · {vehicle.type}
+              </span>
+              <Link href="/ettevottest#autopark" className="label text-bone-dim underline decoration-line underline-offset-4 hover:text-bone hover:decoration-signal">
+                Vaata autoparki
+              </Link>
             </figcaption>
           </figure>
           <div className="lg:col-span-5">
