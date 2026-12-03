@@ -5,6 +5,7 @@ import { PhotoChapters } from "@/components/PhotoChapters";
 import { ServiceSelector } from "@/components/ServiceSelector";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
+import { FilmBand } from "@/components/FilmBand";
 import { FleetShowcase } from "@/components/FleetShowcase";
 import { SectionLabel } from "@/components/SectionLabel";
 import { CallButton } from "@/components/CallButton";
@@ -62,32 +63,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Urgent band: high-contrast, compact */}
-      <section aria-labelledby="urgent-title" className="relative overflow-hidden bg-signal text-ink">
-        <div aria-hidden className="absolute inset-y-0 right-0 hidden w-1/3 opacity-15 [background:repeating-linear-gradient(-45deg,#000_0_18px,transparent_18px_36px)] md:block" />
-        <div className="wrap relative grid gap-8 py-14 md:grid-cols-12 md:items-center md:py-16">
-          <div className="md:col-span-7 lg:col-span-8">
-            <p className="label text-ink/70">Ööpäev läbi</p>
-            <h2 id="urgent-title" className="display mt-3 text-[clamp(2.1rem,5.4vw,4rem)]">
-              Jäid teele seisma?
-            </h2>
-            <p className="mt-4 max-w-xl text-lg font-medium leading-snug text-ink/80 text-pretty">
-              Helista otse. Kõne on kiirem kui vorm: ütle asukoht ja mis juhtus, ülejäänu lahendame meie.
-            </p>
-          </div>
-          <div className="md:col-span-5 md:justify-self-end lg:col-span-4">
-            <a
-              href={site.phone.href}
-              className="group/btn inline-flex min-h-16 w-full items-center justify-center gap-3 whitespace-nowrap bg-ink px-7 text-lg font-semibold text-bone transition-colors hover:bg-carbon md:w-auto"
-            >
-              <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor">
-                <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
-              </svg>
-              {site.phone.display}
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* Film band: night recovery, plays only while on screen */}
+      <FilmBand
+        title="Jäid öösel teele seisma?"
+        text="Helista otse. Ütle, kus oled ja mis juhtus. Ülejäänu lahendame meie, ka vihmas ja lumes."
+      />
 
       {/* Process in four steps, with our own photos */}
       <section aria-labelledby="process-title" className="relative border-y border-line bg-carbon py-24 md:py-32">

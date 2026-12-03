@@ -77,6 +77,33 @@
     });
   }
 
+  /* ---------- Film band: muted loop that plays only while on screen ---------- */
+  var PAUSE = '<svg aria-hidden="true" viewBox="0 0 12 12" class="size-3.5" fill="currentColor"><rect x="2" y="1" width="3" height="10"></rect><rect x="7" y="1" width="3" height="10"></rect></svg>';
+  var PLAY = '<svg aria-hidden="true" viewBox="0 0 12 12" class="size-3.5" fill="currentColor"><path d="M3 1l8 5-8 5z"></path></svg>';
+  function filmband() {
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    document.querySelectorAll("[data-filmband]").forEach(function (root) {
+      var v = root.querySelector("[data-filmband-video]");
+      var btn = root.querySelector("[data-filmband-toggle]");
+      if (!v) return;
+      var userPaused = false;
+      var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      var w = window.innerWidth;
+      v.src = w < 768 ? v.dataset.srcMobile : w * (window.devicePixelRatio || 1) > 1700 ? v.dataset.srcDesktop : v.dataset.srcTablet;
+      var paint = function (on) { if (btn) { btn.innerHTML = on ? PAUSE : PLAY; btn.setAttribute("aria-label", on ? "Peata video" : "Mängi video"); } };
+      v.addEventListener("playing", function () { paint(true); });
+      v.addEventListener("pause", function () { paint(false); });
+      if (btn) btn.addEventListener("click", function () {
+        if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+      });
+      if (reduced || saveData) return;
+      new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) v.pause();
+        else if (!userPaused) play();
+      }, { threshold: 0.25 }).observe(v);
+    });
+  }
+
   /* ---------- Process steps: sticky photo frame ---------- */
   function chapters() {
     var root = document.querySelector("[data-chapters]");
@@ -171,7 +198,7 @@
     });
   }
 
-  function init() { header(); hero(); chapters(); tabs(); fleet(); }
+  function init() { header(); hero(); filmband(); chapters(); tabs(); fleet(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

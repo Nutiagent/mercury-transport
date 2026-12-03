@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FilmBand } from "@/components/FilmBand";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { Faq } from "@/components/Faq";
@@ -110,6 +111,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* Practical spec sheet */}
+      {s.slug === "puksiirabi" && <FilmBand title="Öösel, vihmas ja lumes." text="Tuleme kohale ka siis, kui ilm on halb ja auto on kraavis." />}
+
       <section aria-labelledby="practical-title" className="brushed border-y border-line py-20 md:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">

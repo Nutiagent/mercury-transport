@@ -33,6 +33,13 @@ for (const w of [390, 768, 1440]) {
   await p.evaluate(() => scrollTo(0, 300)); await p.waitForTimeout(300);
   check("hero: scroll sets --p", await p.evaluate(() => parseFloat(document.querySelector("[data-hero]").style.getPropertyValue("--p")) > 0));
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200);
+  // film band
+  await p.locator("[data-filmband]").scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => { const v = document.querySelector("[data-filmband-video]"); return v && !v.paused && v.currentTime > 0.3; }, null, { timeout: 30000 }).catch(() => {});
+  check("film band plays when on screen", await p.evaluate(() => !document.querySelector("[data-filmband-video]").paused));
+  await p.locator("[data-filmband-toggle]").click();
+  check("film band pause button", await p.evaluate(() => document.querySelector("[data-filmband-video]").paused));
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
   // tabs
   await p.focus("[role=tab][aria-selected=true]");
   await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown");
@@ -76,7 +83,7 @@ for (const w of [390, 768, 1440]) {
   const p = await ctx.newPage(); watch(p);
   await p.goto(base + "/", { waitUntil: "networkidle" }); await p.waitForTimeout(2000);
   check("reduced motion: no scroll parallax", await p.evaluate(() => !document.querySelector("[data-hero]").style.getPropertyValue("--p")));
-  check("reduced motion: no videos on page", (await p.locator("video").count()) === 0);
+  check("reduced motion: film does not autoplay", await p.evaluate(() => [...document.querySelectorAll("video")].every((v) => v.paused)));
   await ctx.close();
 }
 await b.close();
