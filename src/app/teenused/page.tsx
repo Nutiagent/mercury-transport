@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import Image from "next/image";
-import { sceneById } from "@/content/media";
-import { servicePhoto } from "@/content/fleet";
+
+import { photos, servicePhoto } from "@/content/fleet";
 import { CtaBand } from "@/components/CtaBand";
 import { CallButton } from "@/components/CallButton";
 import { Arrow } from "@/components/Button";
@@ -32,8 +32,8 @@ export default function ServicesPage() {
         lead="Ööpäevaringsest puksiirabist planeeritud ehitustehnika veoni. Kõik veetavad sõidukid ja tehnika on kaetud veoseveo vastutuskindlustusega."
         crumbs={[{ href: "/teenused", label: "Teenused" }]}
         aside={<CallButton size="lg" label="Kiire abi" showNumber />}
-        image={sceneById("loading").still}
-        imageAlt={sceneById("loading").alt}
+        image={photos.lineup.src}
+        imageAlt={photos.lineup.alt}
       />
 
       <section aria-label="Teenuste nimekiri" className="bg-ink">

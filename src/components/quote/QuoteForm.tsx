@@ -263,7 +263,7 @@ export function QuoteForm() {
       <fieldset>
         <legend className="label flex w-full items-center justify-between text-steel">
           <span>
-            <span className="text-signal">01</span> · Vali teenus <span className="text-signal">*</span>
+            <span className="text-signal">1.</span> Vali teenus <span className="text-signal">*</span>
           </span>
         </legend>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -327,7 +327,7 @@ export function QuoteForm() {
           {/* 2 — route & cargo */}
           <fieldset className="mt-10">
             <legend className="label text-steel">
-              <span className="text-signal">02</span> · {svc.urgent ? "Asukoht ja sõiduk" : "Marsruut ja veos"}
+              <span className="text-signal">2.</span> {svc.urgent ? "Asukoht ja sõiduk" : "Marsruut ja veos"}
             </legend>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
               <Field id={id("pickup")} label={svc.urgent ? "Kus sõiduk asub?" : "Pealevõtmise koht"} error={errors.pickup} required>
@@ -444,7 +444,7 @@ export function QuoteForm() {
           {/* 3 — contact */}
           <fieldset className="mt-10">
             <legend className="label text-steel">
-              <span className="text-signal">03</span> · Kontaktandmed
+              <span className="text-signal">3.</span> Kontaktandmed
             </legend>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">

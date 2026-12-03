@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { formatAddress, nav, site } from "@/config/site";
+import { nav, site } from "@/config/site";
 import { services } from "@/content/services";
 import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-carbon">
-      <div aria-hidden className="hazard h-1.5 w-full opacity-80" />
       <div className="wrap grid gap-12 py-16 md:grid-cols-2 md:py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Logo className="text-bone" />
@@ -79,10 +78,6 @@ export function Footer() {
                 </a>
               </dd>
             </div>
-            <div>
-              <dt className="text-steel">Registrijärgne aadress</dt>
-              <dd>{formatAddress()}</dd>
-            </div>
           </dl>
           <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm text-bone-dim hover:text-bone">
             Facebook <span aria-hidden>↗</span>
@@ -92,15 +87,8 @@ export function Footer() {
 
       <div className="wrap flex flex-col gap-2 border-t border-line py-6 text-xs text-steel sm:flex-row sm:justify-between">
         <p>© {new Date().getFullYear()} {site.legalName}</p>
-        <p className="label text-[0.6rem]">EE · {site.serviceArea}</p>
+        <p>Tallinn · teenindame kogu Eestit</p>
       </div>
-
-      <p
-        aria-hidden
-        className="display pointer-events-none -mb-[0.18em] select-none whitespace-nowrap text-center text-[15vw] leading-[0.8] text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.07)]"
-      >
-        MERCURY
-      </p>
     </footer>
   );
 }

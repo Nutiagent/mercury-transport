@@ -145,7 +145,7 @@ The site uses no stock photos. All imagery comes from the owner's film.
 Checked 2 Nov 2026 against mercurytransport.weebly.com (home and price-list pages) and the Estonian business register via inforegister.ee / regia.ee:
 
 - Legal name MERCURY TRANSPORTATIONS OÜ, registry code 14063837, registered 9 June 2016, VAT EE101927697
-- Registered address: Kauge tn 6-13, Nõmme, Tallinn 11215
+- Registered address: not published on the site (owner request, 3 Dec 2026); only "Tallinn" is shown
 - Phone +372 5685 5138. E-mail in the register: mercuryveod@gmail.com
 - 24/7 towing ("Soodne puksiirabi 24H/7", "Teostame tööd 24/7"), freight transport anywhere in Estonia, construction equipment, transport liability insurance for vehicles and machinery
 - Facebook: facebook.com/puksiiriabi

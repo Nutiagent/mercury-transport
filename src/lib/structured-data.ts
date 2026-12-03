@@ -18,10 +18,7 @@ export function organizationJsonLd() {
     foundingDate: site.founded,
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.legalAddress.street,
-      addressLocality: site.legalAddress.city,
-      postalCode: site.legalAddress.postalCode,
-      addressRegion: site.legalAddress.county,
+            addressLocality: site.legalAddress.city,
       addressCountry: site.legalAddress.country,
     },
     areaServed: { "@type": "Country", name: "Eesti" },

@@ -27,27 +27,22 @@ for (const w of [390, 768, 1440]) {
 {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); watch(p);
   await p.goto(base + "/", { waitUntil: "networkidle" });
-  const hv = "[data-film-video]";
-  await p.waitForFunction((s) => { const v = document.querySelector(s); return v && !v.paused && v.currentTime > 0.3; }, hv, { timeout: 45000 }).catch(() => {});
-  check("film autoplays", await p.evaluate((s) => !document.querySelector(s).paused, hv));
-  check("film visible after start", await p.evaluate((s) => document.querySelector(s).classList.contains("opacity-100"), hv));
-  check("timecode updates", /^00:0\d \/ 00:10$/.test(await p.locator("[data-film-time]").innerText()));
-  await p.getByRole("button", { name: "Peata video" }).first().click();
-  check("pause works", await p.evaluate((s) => document.querySelector(s).paused, hv));
-  await p.getByRole("button", { name: "Mängi video" }).first().click(); await p.waitForTimeout(400);
-  check("play works", await p.evaluate((s) => !document.querySelector(s).paused, hv));
+  await p.waitForTimeout(2800);
+  check("hero: truck photo loaded", await p.evaluate(() => { const i = document.querySelector("[data-hero] img"); return i.complete && i.naturalWidth > 0; }));
+  check("hero: truck has driven in", await p.evaluate(() => { const r = document.querySelector(".hero-truck").getBoundingClientRect(); return r.right <= innerWidth + 2 && r.left > innerWidth * 0.3; }));
+  await p.evaluate(() => scrollTo(0, 300)); await p.waitForTimeout(300);
+  check("hero: scroll sets --p", await p.evaluate(() => parseFloat(document.querySelector("[data-hero]").style.getPropertyValue("--p")) > 0));
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200);
   // tabs
   await p.focus("[role=tab][aria-selected=true]");
   await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown");
   check("tabs: arrow keys", (await p.locator("[role=tab][aria-selected=true]").innerText()).toLowerCase().includes("ehitustehnika"));
   check("tabs: one visible panel, correct link", (await p.locator("[role=tabpanel]:not([hidden])").count()) === 1 && (await p.locator("[role=tabpanel]:not([hidden]) a", { hasText: "Loe lähemalt" }).getAttribute("href")) === "/ehitustehnika-vedu");
   // chapters
-  const label = () => p.locator("[data-counter]").innerText();
   await p.evaluate(() => { const el = document.querySelector("li[data-index='2']"); scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight * 0.3); });
   await p.waitForTimeout(1500);
-  check("chapters switch on scroll", (await label()) === "03" && (await p.locator("[data-cap-label]").innerText()).toLowerCase() === "laadimine");
-  check("one chapter clip playing", await p.evaluate(() => [...document.querySelectorAll("[data-sticky-video]")].filter((v) => !v.paused).length === 1));
-  check("hero film paused off screen", await p.evaluate((s) => document.querySelector(s).paused, hv));
+  check("chapters switch on scroll", await p.evaluate(() => { const ph = [...document.querySelectorAll("[data-sticky-photo]")]; return ph[2].classList.contains("opacity-100") && ph.filter((x) => x.classList.contains("opacity-100")).length === 1; }));
+  check("chapter photo loaded", await p.evaluate(() => { const i = document.querySelectorAll("[data-sticky-photo] img")[2]; return i.complete && i.naturalWidth > 0; }));
   check("header turns solid on scroll", await p.evaluate(() => document.querySelector("header").classList.contains("backdrop-blur-xl")));
   await p.screenshot({ path: `${out}/chapters.png` });
   // fleet pins
@@ -80,8 +75,8 @@ for (const w of [390, 768, 1440]) {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const p = await ctx.newPage(); watch(p);
   await p.goto(base + "/", { waitUntil: "networkidle" }); await p.waitForTimeout(2000);
-  check("reduced motion: nothing autoplays", await p.evaluate(() => [...document.querySelectorAll("video")].every((v) => v.paused)));
-  check("reduced motion: play offered", (await p.getByRole("button", { name: "Mängi video" }).count()) >= 1);
+  check("reduced motion: no scroll parallax", await p.evaluate(() => !document.querySelector("[data-hero]").style.getPropertyValue("--p")));
+  check("reduced motion: no videos on page", (await p.locator("video").count()) === 0);
   await ctx.close();
 }
 await b.close();

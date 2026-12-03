@@ -42,7 +42,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <PageHeader
-        label={`Teenus ${s.code}${s.urgent ? " · 24/7" : ""}`}
+        label={s.urgent ? "Kiire abi ööpäev läbi" : "Teenus"}
         title={s.title}
         lead={s.lead}
         image={servicePhoto[s.slug].src}
@@ -82,7 +82,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </div>
             <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <span className="label text-steel">
-                Sellega tuleme · <span className="text-bone">{vehicle.name}</span> · {vehicle.type}
+                Sellega tuleme: <span className="text-bone">{vehicle.name}</span>, {vehicle.type.toLowerCase()}
               </span>
               <Link href="/ettevottest#autopark" className="label text-bone-dim underline decoration-line underline-offset-4 hover:text-bone hover:decoration-signal">
                 Vaata autoparki
@@ -90,7 +90,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </figcaption>
           </figure>
           <div className="lg:col-span-5">
-            <SectionLabel index="A">Teenusest</SectionLabel>
+            <SectionLabel>Teenusest</SectionLabel>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-bone-dim text-pretty">
               {s.body.map((p) => (
                 <p key={p}>{p}</p>
@@ -113,7 +113,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section aria-labelledby="practical-title" className="brushed border-y border-line py-20 md:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionLabel index="B">Praktiline info</SectionLabel>
+            <SectionLabel>Praktiline info</SectionLabel>
             <h2 id="practical-title" className="display mt-6 text-[clamp(2rem,4vw,3.2rem)]">
               Tehnilised andmed
             </h2>
@@ -147,7 +147,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section aria-labelledby="faq-title" className="bg-ink py-20 md:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionLabel index="C">KKK</SectionLabel>
+            <SectionLabel>KKK</SectionLabel>
             <h2 id="faq-title" className="display mt-6 text-[clamp(2rem,4vw,3.2rem)]">
               Seotud küsimused
             </h2>

@@ -17,7 +17,7 @@ const TAB_OFF = "border-line text-steel-2";
  * Picking a pin (or a tab) opens that vehicle's card.
  * The behaviour is mirrored in ghl/src/mercury.js through the data-fleet-* hooks.
  */
-export function FleetShowcase({ index = "04", id = "autopark" }: { index?: string; id?: string }) {
+export function FleetShowcase({ id = "autopark" }: { id?: string }) {
   const [active, setActive] = useState(0);
   const srcSet = (p: { src: string; srcSm: string }) => `${p.srcSm} 960w, ${p.src} 1920w`;
 
@@ -26,9 +26,9 @@ export function FleetShowcase({ index = "04", id = "autopark" }: { index?: strin
       <div className="wrap">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <SectionLabel index={index}>Autopark</SectionLabel>
+            <SectionLabel>Autopark</SectionLabel>
             <h2 id={`${id}-title`} className="display mt-6 text-[clamp(2.4rem,6vw,5rem)]">
-              Päris autod. <span className="text-steel-2">Õige auto igale tööle.</span>
+              Meie autod <span className="text-steel-2">ja milleks need sobivad</span>
             </h2>
           </div>
           <p className="max-w-md text-lg leading-relaxed text-bone-dim text-pretty md:col-span-5">
@@ -66,7 +66,7 @@ export function FleetShowcase({ index = "04", id = "autopark" }: { index?: strin
                 }`}
               >
                 <span aria-hidden className="absolute inset-0 animate-ping rounded-full border border-signal/60 [animation-duration:2.4s]" />
-                {String(i + 1).padStart(2, "0")}
+                {i + 1}
               </button>
             )),
           )}
@@ -90,7 +90,7 @@ export function FleetShowcase({ index = "04", id = "autopark" }: { index?: strin
               }`}
             >
               <span className="label text-steel">
-                {String(i + 1).padStart(2, "0")} · {v.count} tk
+                {v.count} tk
               </span>
               <span className="font-semibold">{v.name}</span>
             </button>
@@ -115,9 +115,6 @@ export function FleetShowcase({ index = "04", id = "autopark" }: { index?: strin
                 decoding="async"
                 className="rise absolute inset-0 size-full object-cover"
               />
-              <span className="label absolute left-4 top-4 bg-ink/75 px-2 py-1 text-bone/80 backdrop-blur">
-                {String(i + 1).padStart(2, "0")} / {String(fleet.length).padStart(2, "0")}
-              </span>
             </div>
             <div className="flex flex-col p-6 sm:p-8 lg:col-span-5 lg:p-10">
               <p className="label text-signal">{v.type}</p>

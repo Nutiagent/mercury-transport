@@ -5,9 +5,8 @@ import { SectionLabel } from "@/components/SectionLabel";
 import { CtaBand } from "@/components/CtaBand";
 import { Arrow } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
-import { formatAddress, site } from "@/config/site";
+import { site } from "@/config/site";
 import { services } from "@/content/services";
-import { sceneById } from "@/content/media";
 import { photos } from "@/content/fleet";
 import { FleetShowcase } from "@/components/FleetShowcase";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
@@ -62,7 +61,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-ink py-24 md:py-36">
         <div className="wrap grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <SectionLabel index="01">Lähenemine</SectionLabel>
+            <SectionLabel>Lähenemine</SectionLabel>
           </div>
           <blockquote className="lg:col-span-9">
             <p className="display text-[clamp(2rem,5.2vw,4.6rem)] leading-[0.98]">
@@ -85,7 +84,7 @@ export default function AboutPage() {
       {/* Principles grid */}
       <section aria-labelledby="principles-title" className="brushed border-y border-line py-24 md:py-32">
         <div className="wrap">
-          <SectionLabel index="02">Põhimõtted</SectionLabel>
+          <SectionLabel>Põhimõtted</SectionLabel>
           <h2 id="principles-title" className="display mt-6 max-w-3xl text-[clamp(2.2rem,5vw,4rem)]">
             Mida võid meilt oodata
           </h2>
@@ -104,12 +103,12 @@ export default function AboutPage() {
       </section>
 
       {/* What we do + company record */}
-      <FleetShowcase index="03" />
+      <FleetShowcase />
 
       <section className="bg-ink py-24 md:py-32">
         <div className="wrap grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionLabel index="04">Teenused</SectionLabel>
+            <SectionLabel>Teenused</SectionLabel>
             <ul className="mt-8 border-t border-line">
               {services.map((s) => (
                 <li key={s.slug} className="border-b border-line">
@@ -137,7 +136,7 @@ export default function AboutPage() {
                   ["Registrikood", site.registryCode],
                   ["KMKR number", site.vatNumber],
                   ["Registreeritud", "9. juuni 2016"],
-                  ["Aadress", formatAddress()],
+                  ["Asukoht", "Tallinn"],
                   ["Telefon", site.phone.display],
                   ["E-post", site.email],
                 ].map(([k, v]) => (
@@ -164,7 +163,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand title="Vajad vedu või abi teel?" image={sceneById("arrival").still} />
+      <CtaBand title="Vajad vedu või abi teel?" image={photos.volvoSide.src} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Avaleht", path: "/" }, { name: "Ettevõttest", path: "/ettevottest" }])} />
     </>
   );

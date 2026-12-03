@@ -1,10 +1,12 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- plain <img> keeps the markup portable to the static GHL export */
+
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { services } from "@/content/services";
 import { Arrow, LinkButton } from "./Button";
-import { ServiceGlyph } from "./ServiceGlyph";
+import { servicePhoto } from "@/content/fleet";
 
 export function ServiceSelector() {
   const [active, setActive] = useState(0);
@@ -76,21 +78,26 @@ export function ServiceSelector() {
             aria-labelledby={`${id}-tab-${i}`}
             hidden={i !== active}
             tabIndex={0}
-            className="brushed relative h-full overflow-hidden border border-line"
+            className="relative h-full overflow-hidden border border-line bg-graphite"
           >
-            <div className="rise p-5 sm:p-8 lg:p-10">
-              <div className="flex items-start justify-between gap-6">
-                <p className="label text-steel">
-                  Teenus {s.code} / {String(services.length).padStart(2, "0")}
-                </p>
-                <p className="label hidden text-steel sm:block">Mercury · platvormvedu</p>
-              </div>
-              <ServiceGlyph kind={s.glyph} className="mt-6 w-full text-bone" />
-              <h3 className="display mt-6 text-[clamp(1.7rem,3.2vw,2.5rem)]">{s.title}</h3>
+            <div className="relative aspect-[16/9] overflow-hidden">
+              <img
+                src={servicePhoto[s.slug].srcSm}
+                srcSet={`${servicePhoto[s.slug].srcSm} 960w, ${servicePhoto[s.slug].src} 1920w`}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                alt={servicePhoto[s.slug].alt}
+                loading="lazy"
+                decoding="async"
+                className="size-full object-cover"
+              />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-transparent" />
+            </div>
+            <div className="rise p-5 pt-0 sm:p-8 sm:pt-0 lg:p-10 lg:pt-0">
+              <h3 className="display text-[clamp(1.7rem,3.2vw,2.5rem)]">{s.title}</h3>
               <p className="mt-4 max-w-xl text-bone-dim text-pretty">{s.summary}</p>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {s.examples.map((ex) => (
-                  <li key={ex} className="label border border-line bg-ink/40 px-3 py-2 text-[0.65rem] text-bone-dim">
+                  <li key={ex} className="border border-line bg-ink/40 px-3 py-1.5 text-sm text-bone-dim">
                     {ex}
                   </li>
                 ))}

@@ -4,9 +4,9 @@ import { PageHeader } from "@/components/PageHeader";
 import { QuoteForm } from "@/components/quote/QuoteForm";
 import { PhoneIcon } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
-import { formatAddress, site } from "@/config/site";
+import { site } from "@/config/site";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
-import { sceneById } from "@/content/media";
+import { photos } from "@/content/fleet";
 
 export const metadata: Metadata = {
   title: "Kontakt ja hinnapäring",
@@ -27,8 +27,8 @@ export default function ContactPage() {
         }
         lead="Kirjelda vedu ja anname hinna enne, kui midagi kinnitad. Kui oled teel hätta jäänud, helista otse."
         crumbs={[{ href: "/kontakt", label: "Kontakt" }]}
-        image={sceneById("arrival").still}
-        imageAlt={sceneById("arrival").alt}
+        image={photos.volvoCrane.src}
+        imageAlt={photos.volvoCrane.alt}
         imageTall={false}
       />
 
@@ -75,10 +75,6 @@ export default function ContactPage() {
                     <br />
                     KMKR {site.vatNumber}
                   </dd>
-                </div>
-                <div>
-                  <dt className="label text-steel">Registrijärgne aadress</dt>
-                  <dd className="mt-2 text-bone-dim">{formatAddress()}</dd>
                 </div>
               </dl>
             </div>

@@ -12,7 +12,7 @@ export default function NotFound() {
       <div aria-hidden className="absolute inset-x-0 top-1/2 h-px [background:repeating-linear-gradient(90deg,var(--color-signal)_0_40px,transparent_40px_80px)] opacity-40" />
       <div className="wrap relative grid gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <p className="label text-signal">Viga 404 · Tee suletud</p>
+          <p className="label text-signal">Lehte ei leitud</p>
           <p aria-hidden className="display-condensed mt-6 text-[clamp(8rem,30vw,20rem)] leading-[0.78] text-transparent [-webkit-text-stroke:1.5px_var(--color-bone)]">
             404
           </p>

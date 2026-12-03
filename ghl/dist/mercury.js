@@ -1,18 +1,16 @@
 /*
  * Mercury Transport: vanilla runtime for the GHL (GoHighLevel) export.
  * It replaces the React behaviour of the Next.js site on pages that are pasted in as static HTML:
- * header and mobile menu, film hero, film chapters and the service selector.
+ * header and mobile menu, the truck hero, the process photos, the service selector and the fleet.
  * There are no dependencies. It runs once the DOM is ready and is safe to load on every page.
  */
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var saveData = !!(navigator.connection && navigator.connection.saveData);
   var swap = function (el, off, on, state) {
     off.split(" ").forEach(function (c) { if (c) el.classList.toggle(c, !state); });
     on.split(" ").forEach(function (c) { if (c) el.classList.toggle(c, state); });
   };
-  var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
 
   /* ---------- Header: background on scroll + mobile menu ---------- */
   function header() {
@@ -58,104 +56,58 @@
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
   }
 
-  /* ---------- Film hero ---------- */
-  var PAUSE = '<svg aria-hidden="true" viewBox="0 0 12 12" class="size-3" fill="currentColor"><rect x="2" y="1" width="3" height="10"></rect><rect x="7" y="1" width="3" height="10"></rect></svg>';
-  var PLAY = '<svg aria-hidden="true" viewBox="0 0 12 12" class="size-3" fill="currentColor"><path d="M3 1l8 5-8 5z"></path></svg>';
-
-  function filmHero() {
-    var root = document.querySelector("[data-film]");
-    if (!root) return;
-    var v = root.querySelector("[data-film-video]");
-    var toggles = root.querySelectorAll("[data-film-toggle]");
-    var timeEl = root.querySelector("[data-film-time]");
-    var list = root.querySelector("[data-film-duration]");
-    var duration = list ? parseFloat(list.getAttribute("data-film-duration")) : 10;
-    var scenes = [].slice.call(root.querySelectorAll("[data-scene-at]"));
-    var userPaused = false, started = false;
-    var tc = function (s) { return "00:" + String(Math.floor(s)).padStart(2, "0"); };
-
-    var w = window.innerWidth, portrait = window.matchMedia("(orientation: portrait)").matches;
-    v.src = w < 768 && portrait ? v.dataset.srcMobile : w * (window.devicePixelRatio || 1) > 1700 ? v.dataset.srcDesktop : v.dataset.srcTablet;
-
-    var setPlaying = function (p) {
-      toggles.forEach(function (b) { b.innerHTML = p ? PAUSE : PLAY; b.setAttribute("aria-label", p ? "Peata video" : "Mängi video"); });
+  /* ---------- Home hero: truck on stage, scroll + pointer parallax via CSS variables ---------- */
+  function hero() {
+    var el = document.querySelector("[data-hero]");
+    if (!el || reduced) return;
+    var raf = 0;
+    var onScroll = function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var p = Math.min(1, Math.max(0, window.scrollY / el.offsetHeight));
+        el.style.setProperty("--p", p.toFixed(4));
+      });
     };
-    setPlaying(false);
-    v.addEventListener("playing", function () {
-      if (!started) { started = true; swap(v, "opacity-0", "opacity-100", true); }
-      setPlaying(true);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      el.style.setProperty("--mx", ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+      el.style.setProperty("--my", ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
     });
-    v.addEventListener("pause", function () { setPlaying(false); });
-    v.addEventListener("timeupdate", function () {
-      var t = v.currentTime;
-      if (timeEl) timeEl.textContent = tc(t) + " / " + tc(duration);
-      var idx = 0;
-      scenes.forEach(function (li, k) { if (t >= parseFloat(li.dataset.sceneAt)) idx = k; });
-      scenes.forEach(function (li, k) {
-        var on = k === idx && started;
-        swap(li, "text-bone/40", "text-bone", on);
-        var num = li.querySelector("[data-scene-num]");
-        if (num) num.classList.toggle("text-signal", on);
-        var bar = li.querySelector("[data-scene-bar]");
-        if (bar) {
-          var start = parseFloat(li.dataset.sceneAt);
-          var end = scenes[k + 1] ? parseFloat(scenes[k + 1].dataset.sceneAt) : duration;
-          bar.style.width = on ? Math.min(100, ((t - start) / (end - start)) * 100) + "%" : "0";
-        }
-      });
-    });
-    toggles.forEach(function (b) {
-      b.addEventListener("click", function () {
-        if (v.paused) { userPaused = false; play(v); } else { userPaused = true; v.pause(); }
-      });
-    });
-
-    if (reduced || saveData) { userPaused = true; v.preload = "metadata"; return; }
-    play(v);
-    new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) v.pause();
-      else if (!userPaused) play(v);
-    }).observe(v);
   }
 
-  /* ---------- Film chapters ---------- */
+  /* ---------- Process steps: sticky photo frame ---------- */
   function chapters() {
     var root = document.querySelector("[data-chapters]");
     if (!root) return;
     var items = [].slice.call(root.querySelectorAll("li[data-index]"));
-    var sticky = [].slice.call(root.querySelectorAll("[data-sticky-video]"));
+    var photos = [].slice.call(root.querySelectorAll("[data-sticky-photo]"));
     var texts = items.map(function (li) { return li.querySelector("[data-chapter-text]"); });
     var bars = [].slice.call(root.querySelectorAll("[data-bar]"));
-    var capStep = root.querySelector("[data-cap-step]"), capLabel = root.querySelector("[data-cap-label]"), counter = root.querySelector("[data-counter]");
-    var desktop = window.matchMedia("(min-width: 1024px)").matches;
+    var current = -1;
 
     var setActive = function (i) {
+      if (i === current) return;
+      current = i;
       texts.forEach(function (t, k) { if (t) t.classList.toggle("lg:!opacity-100", k === i); });
-      sticky.forEach(function (v, k) {
+      photos.forEach(function (ph, k) {
         var on = k === i;
-        swap(v, "scale-[1.04] opacity-0", "scale-100 opacity-100", on);
-        v.setAttribute("aria-hidden", String(!on));
-        if (desktop) { if (on && !reduced) play(v); else v.pause(); }
+        swap(ph, "opacity-0", "opacity-100", on);
+        ph.setAttribute("aria-hidden", String(!on));
+        var img = ph.querySelector("img");
+        if (img) {
+          img.classList.remove("kenburns");
+          if (on) { void img.offsetWidth; img.classList.add("kenburns"); }
+        }
       });
       bars.forEach(function (b, k) { swap(b, "bg-bone/25", "bg-signal", k === i); });
-      if (sticky[i]) {
-        if (capStep) capStep.textContent = sticky[i].dataset.step;
-        if (capLabel) capLabel.textContent = sticky[i].dataset.label;
-      }
-      if (counter) counter.textContent = String(i + 1).padStart(2, "0");
     };
     setActive(0);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) setActive(Number(e.target.dataset.index)); });
     }, { rootMargin: "-45% 0px -45% 0px" });
     items.forEach(function (li) { io.observe(li); });
-
-    if (!desktop) {
-      var io2 = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting && !reduced) play(e.target); else e.target.pause(); });
-      }, { threshold: 0.4 });
-      root.querySelectorAll("[data-inline-video]").forEach(function (v) { io2.observe(v); });
-    }
   }
 
   /* ---------- Service selector (tabs) ---------- */
@@ -219,7 +171,7 @@
     });
   }
 
-  function init() { header(); filmHero(); chapters(); tabs(); fleet(); }
+  function init() { header(); hero(); chapters(); tabs(); fleet(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

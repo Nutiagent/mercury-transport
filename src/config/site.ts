@@ -25,15 +25,8 @@ export const site = {
   },
   /** Listed in the business register. ownerToConfirm: is this the inbox for enquiries? */
   email: "mercuryveod@gmail.com",
-  /** Registered (legal) address from the business register. */
-  legalAddress: {
-    street: "Kauge tn 6-13",
-    district: "Nõmme linnaosa",
-    city: "Tallinn",
-    postalCode: "11215",
-    county: "Harju maakond",
-    country: "EE",
-  },
+  /** Only the city is published: the owner asked not to show the registered street address (3 Dec 2026). */
+  legalAddress: { city: "Tallinn", country: "EE" },
   /** Old site: "Soodne puksiirabi 24H/7" and "Teostame tööd 24/7". ownerToConfirm */
   available247: true,
   /** Old site: "Kaubavedu üle Eesti". */
@@ -59,6 +52,3 @@ export const analytics = {
   plausibleDomain: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || "",
 };
 
-export function formatAddress(a = site.legalAddress) {
-  return `${a.street}, ${a.city} ${a.postalCode}, ${a.county}`;
-}

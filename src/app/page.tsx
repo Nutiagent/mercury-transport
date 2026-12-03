@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { HomeHero } from "@/components/HomeHero";
-import { FilmChapters } from "@/components/film/FilmChapters";
+import { PhotoChapters } from "@/components/PhotoChapters";
 import { ServiceSelector } from "@/components/ServiceSelector";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
@@ -12,7 +12,7 @@ import { Arrow } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
 import { generalFaqs } from "@/content/general";
 import { site } from "@/config/site";
-import { sceneById } from "@/content/media";
+import { photos } from "@/content/fleet";
 import { faqJsonLd } from "@/lib/structured-data";
 
 export default function HomePage() {
@@ -24,14 +24,14 @@ export default function HomePage() {
       <section aria-label="Mercury lühidalt" className="relative border-b border-line bg-ink py-20 md:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <p className="display text-[clamp(2rem,5.2vw,4.6rem)] leading-[0.98] text-pretty lg:col-span-10">
-            Kui tee saab otsa, <span className="text-steel-2">algab meie töö.</span> Öösel, vihmas ja lumes, üle kogu Eesti.
+            Puksiirauto, platvormautod ja haagised. <span className="text-steel-2">Üks number, mis vastab ka öösel.</span>
           </p>
           <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4 lg:col-span-12">
             {[
-              ["Valves", "24/7"],
+              ["Tööaeg", "24/7"],
               ["Piirkond", "Kogu Eesti"],
-              ["Teel alates", String(site.foundedYear)],
-              ["Vedu", "Kindlustatud"],
+              ["Tegutseme alates", String(site.foundedYear)],
+              ["Veos", "Kindlustatud"],
             ].map(([k, v]) => (
               <div key={k} className="bg-ink p-5 sm:p-6">
                 <dt className="label text-steel">{k}</dt>
@@ -47,7 +47,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <SectionLabel index="01">Teenused</SectionLabel>
+              <SectionLabel>Teenused</SectionLabel>
               <h2 id="services-title" className="display mt-6 text-[clamp(2.4rem,6vw,4.8rem)]">
                 Mis vajab vedamist?
               </h2>
@@ -67,7 +67,7 @@ export default function HomePage() {
         <div aria-hidden className="absolute inset-y-0 right-0 hidden w-1/3 opacity-15 [background:repeating-linear-gradient(-45deg,#000_0_18px,transparent_18px_36px)] md:block" />
         <div className="wrap relative grid gap-8 py-14 md:grid-cols-12 md:items-center md:py-16">
           <div className="md:col-span-7 lg:col-span-8">
-            <p className="label text-ink/70">Kiirabi teel · 24/7</p>
+            <p className="label text-ink/70">Ööpäev läbi</p>
             <h2 id="urgent-title" className="display mt-3 text-[clamp(2.1rem,5.4vw,4rem)]">
               Jäid teele seisma?
             </h2>
@@ -89,22 +89,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Process told as film chapters */}
+      {/* Process in four steps, with our own photos */}
       <section aria-labelledby="process-title" className="relative border-y border-line bg-carbon py-24 md:py-32">
         <div className="wrap">
           <div className="grid gap-6 md:grid-cols-12">
             <div className="md:col-span-6">
-              <SectionLabel index="02">Kuidas vedu käib</SectionLabel>
+              <SectionLabel>Kuidas vedu käib</SectionLabel>
               <h2 id="process-title" className="display mt-6 text-[clamp(2.4rem,5.4vw,4.4rem)]">
-                Neli sammu kõnest sihtkohani.
+                Kõnest kuni sihtkohani
               </h2>
             </div>
             <p className="max-w-md self-end text-lg leading-relaxed text-bone-dim text-pretty md:col-span-5 md:col-start-8">
-              Selge kokkulepe enne väljasõitu, hoolikas laadimine ja kindlustatud vedu. Ilma üllatusteta.
+              Hinna lepime kokku enne väljasõitu. Laadime hoolikalt ja veos on kindlustatud.
             </p>
           </div>
           <div className="mt-16 md:mt-24">
-            <FilmChapters />
+            <PhotoChapters />
           </div>
         </div>
       </section>
@@ -113,8 +113,8 @@ export default function HomePage() {
       <section aria-labelledby="about-title" className="relative isolate overflow-hidden bg-ink">
         <div className="relative h-[70svh] min-h-[480px] w-full md:h-[88svh]">
           <Image
-            src={sceneById("road").still}
-            alt={sceneById("road").alt}
+            src={photos.lineup.src}
+            alt={photos.lineup.alt}
             fill
             sizes="100vw"
             className="object-cover"
@@ -122,7 +122,7 @@ export default function HomePage() {
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/40" />
           <div className="absolute inset-x-0 bottom-0">
             <div className="wrap pb-12 md:pb-20">
-              <SectionLabel index="03" className="text-bone/80">
+              <SectionLabel className="text-bone/80">
                 Ettevõttest
               </SectionLabel>
               <h2 id="about-title" className="display mt-6 max-w-[14ch] text-[clamp(2.6rem,7vw,6.4rem)]">
@@ -162,13 +162,14 @@ export default function HomePage() {
         </div>
       </section>
 
+      <FleetShowcase />
+
       {/* FAQ */}
-      <FleetShowcase index="04" />
 
       <section aria-labelledby="faq-title" className="border-t border-line bg-carbon py-24 md:py-32">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionLabel index="05">KKK</SectionLabel>
+            <SectionLabel>KKK</SectionLabel>
             <h2 id="faq-title" className="display mt-6 text-[clamp(2.4rem,5vw,4rem)]">
               Korduma kippuvad küsimused
             </h2>
@@ -182,7 +183,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CtaBand image={sceneById("arrival").still} />
+      <CtaBand image={photos.manTgx.src} />
       <JsonLd data={faqJsonLd(generalFaqs)} />
     </>
   );

@@ -1,8 +1,8 @@
-export function SectionLabel({ index, children, className = "" }: { index?: string; children: React.ReactNode; className?: string }) {
+/** Small heading above a section title. */
+export function SectionLabel({ children, className = "" }: { index?: string; children: React.ReactNode; className?: string }) {
   return (
     <p className={`label flex items-center gap-3 text-steel-2 ${className}`}>
-      {index && <span className="text-signal">{index}</span>}
-      <span aria-hidden className="h-px w-8 bg-steel/50" />
+      <span aria-hidden className="h-0.5 w-6 bg-signal" />
       <span>{children}</span>
     </p>
   );

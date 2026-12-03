@@ -6,28 +6,28 @@ export const process = [
     title: "Kõne",
     text: "Helista ja ütle, kus oled ja mis juhtus. Planeeritud veo puhul saada päring vormi kaudu. Hinna ütleme enne, kui midagi kinnitad.",
     meta: "Telefon 24/7",
-    scene: "arrival",
+    photo: "manTgl",
   },
   {
     step: "02",
     title: "Kohapeal",
     text: "Tuleme kohale ka öösel, vihmas ja lumes. Hindame olukorra ning valmistame sõiduki või tehnika ohutuks laadimiseks ette.",
     meta: "Ööpäevaringselt",
-    scene: "recovery",
+    photo: "volvoSide",
   },
   {
     step: "03",
     title: "Laadimine",
     text: "Sõiduk tõmmatakse vintsiga platvormile ja kinnitatakse veoks. Ka siis, kui see ise ei veere.",
     meta: "Kindlustatud vedu",
-    scene: "loading",
+    photo: "manTgxLift",
   },
   {
     step: "04",
     title: "Sihtkohta",
     text: "Toimetame sõiduki või veose kokkulepitud kohta ja anname selle üle sulle või määratud vastuvõtjale.",
     meta: "Kogu Eesti",
-    scene: "road",
+    photo: "manRampSide",
   },
 ] as const;
 
