@@ -55,8 +55,7 @@ export function ServiceSelector() {
                   selected ? "scale-y-100" : "scale-y-0"
                 }`}
               />
-              <span className={`label w-7 pl-3 ${selected ? "text-signal" : "text-steel"}`}>{sv.code}</span>
-              <span className="display-condensed text-[clamp(1.9rem,6vw,2.6rem)] uppercase">{sv.shortTitle}</span>
+              <span className="display-condensed pl-4 text-[clamp(1.9rem,6vw,2.6rem)] uppercase">{sv.shortTitle}</span>
               {sv.urgent && (
                 <span className="label ml-auto flex items-center gap-1.5 text-amber">
                   <span aria-hidden className="beacon size-1.5 rounded-full bg-amber" />

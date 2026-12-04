@@ -149,7 +149,6 @@
           swap(t, "text-steel-2 hover:text-bone", "text-bone", on);
           var spans = t.children;
           if (spans[0]) swap(spans[0], "scale-y-0", "scale-y-100", on);
-          if (spans[1]) swap(spans[1], "text-steel", "text-signal", on);
           var panel = document.getElementById(t.getAttribute("aria-controls"));
           if (panel) panel.hidden = !on;
         });

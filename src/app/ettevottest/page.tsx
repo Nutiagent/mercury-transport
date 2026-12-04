@@ -113,7 +113,6 @@ export default function AboutPage() {
               {services.map((s) => (
                 <li key={s.slug} className="border-b border-line">
                   <Link href={`/teenused/${s.slug}`} className="group/btn flex min-h-20 items-center gap-5 py-4 hover:text-signal">
-                    <span className="label text-steel">{s.code}</span>
                     <span className="display-condensed text-[clamp(1.8rem,4vw,2.6rem)] uppercase">{s.shortTitle}</span>
                     <Arrow className="ml-auto" />
                   </Link>

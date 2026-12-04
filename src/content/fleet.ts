@@ -1,6 +1,7 @@
 /**
  * Mercury Transporti autopark, from the owner's photos (1 Dec 2026).
  * Models and counts are read from the photos (the line-up shot shows 6 trucks + 3 SUVs with trailers).
+ * The line-up photo is cropped to the trucks only (owner asked to drop the SUVs from it, 4 Dec 2026), so the Jeep has no pin.
  * Capacities are deliberately not published until the owner confirms them (README → owner confirmation).
  */
 
@@ -13,7 +14,7 @@ const photo = (name: string, alt: string): Photo => ({
 });
 
 export const photos = {
-  lineup: photo("fleet-lineup", "Mercury Transporti autopark platsil rivis: kolm maasturit, punane Volvo puksiirauto, kollane MAN, valge DAF ja kolm valget MAN-i"),
+  lineup: photo("fleet-lineup", "Mercury Transporti veokid platsil rivis: punane Volvo puksiirauto, kollane MAN, valge DAF ja kolm valget MAN-i"),
   volvoCrane: photo("volvo-crane", "Punane Volvo FM kraanaga puksiirauto, kabiinil telefoninumber 5685 5138"),
   volvoSide: photo("volvo-side", "Punane Volvo puksiirauto küljelt: hüdrauliline kraana ja pikk platvorm"),
   manTgx: photo("man-tgx", "Valge MAN TGX rambiga platvormauto eestvaates"),
@@ -46,7 +47,7 @@ export const fleet: Vehicle[] = [
     fits: ["Avariijärgne äravedu", "Liikumisvõimetu sõiduk", "Puksiirabi 24/7"],
     service: { slug: "puksiirabi", label: "Puksiirabi" },
     photo: photos.volvoCrane,
-    pins: [{ x: 29, y: 64 }],
+    pins: [{ x: 7.4, y: 58 }],
   },
   {
     id: "tgl",
@@ -57,7 +58,7 @@ export const fleet: Vehicle[] = [
     fits: ["Ostetud auto koju", "Vedu remonditöökotta", "Sõiduk ilma ülevaatuseta"],
     service: { slug: "soidukite-vedu", label: "Sõidukite vedu" },
     photo: photos.manTgl,
-    pins: [{ x: 37.5, y: 64 }],
+    pins: [{ x: 18.5, y: 58 }],
   },
   {
     id: "ramp",
@@ -69,10 +70,10 @@ export const fleet: Vehicle[] = [
     service: { slug: "ehitustehnika-vedu", label: "Ehitustehnika vedu" },
     photo: photos.manTgxLift,
     pins: [
-      { x: 47.5, y: 58 },
-      { x: 60.5, y: 56 },
-      { x: 76, y: 56 },
-      { x: 89.5, y: 54 },
+      { x: 31.5, y: 50 },
+      { x: 48.5, y: 48 },
+      { x: 68.7, y: 48 },
+      { x: 86.3, y: 45 },
     ],
   },
   {
@@ -84,7 +85,7 @@ export const fleet: Vehicle[] = [
     fits: ["Minitehnika", "Seadmed ja materjalid", "Väiksemad veosed"],
     service: { slug: "haagisveod", label: "Haagisveod" },
     photo: photos.jeepTrailer,
-    pins: [{ x: 13, y: 72 }],
+    pins: [],
   },
 ];
 

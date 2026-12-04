@@ -138,7 +138,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ol className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:col-span-8">
             {s.checklist.map((c, i) => (
               <li key={c} className="flex min-h-24 gap-4 bg-carbon p-5">
-                <span className="label text-signal">{String(i + 1).padStart(2, "0")}</span>
+                <span aria-hidden className="mt-2 size-1.5 shrink-0 bg-signal" />
                 <span className="leading-snug">{c}</span>
               </li>
             ))}
@@ -173,8 +173,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ul className="mt-6 grid gap-px border border-line bg-line md:grid-cols-3">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link href={`/teenused/${o.slug}`} className="group/btn flex h-full min-h-28 flex-col justify-between gap-6 bg-carbon p-6 transition-colors hover:bg-graphite">
-                  <span className="label text-signal">{o.code}</span>
+                <Link href={`/teenused/${o.slug}`} className="group/btn flex h-full min-h-28 flex-col justify-end gap-6 bg-carbon p-6 transition-colors hover:bg-graphite">
                   <span className="flex items-center justify-between gap-4 text-xl font-semibold">
                     {o.title} <Arrow />
                   </span>

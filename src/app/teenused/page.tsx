@@ -58,7 +58,6 @@ export default function ServicesPage() {
                 </div>
                 <div className={`md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}>
                   <p className="label flex items-center gap-3 text-steel">
-                    <span className="text-signal">{s.code}</span>
                     {s.urgent && (
                       <span className="flex items-center gap-1.5 text-amber">
                         <span aria-hidden className="beacon size-1.5 rounded-full bg-amber" /> 24/7
