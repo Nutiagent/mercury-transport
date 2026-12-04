@@ -283,6 +283,26 @@ body {
   animation: kenburns 14s ease-out both;
 }
 
+/* ───────────────────────── Reach map ───────────────────────── */
+.reach-town {
+  font: 600 15px var(--font-sans);
+  fill: rgb(242 237 228 / 0.6);
+  paint-order: stroke;
+  stroke: #09090a;
+  stroke-width: 4px;
+}
+.reach-town--base { fill: #ff5b1a; font-size: 18px; }
+.reach-base-glow { animation: beacon 2.4s ease-in-out infinite; transform-box: fill-box; }
+.reach-dest { opacity: 0; transition: opacity 0.3s; }
+.reach-dest.is-on { opacity: 1; }
+.reach-dest-ring { transform-box: fill-box; transform-origin: center; }
+.reach-dest.is-on .reach-dest-ring { animation: ring 1.6s ease-out infinite; }
+.reach-chip[aria-pressed="true"] { border-color: var(--color-signal); color: var(--color-bone); background: rgb(255 91 26 / 0.12); }
+@keyframes ring {
+  from { transform: scale(0.5); opacity: 1; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+
 /* Native details/summary */
 details > summary {
   list-style: none;

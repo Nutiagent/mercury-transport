@@ -6,6 +6,7 @@ import { ServiceSelector } from "@/components/ServiceSelector";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
 import { FilmBand } from "@/components/FilmBand";
+import { ReachMap } from "@/components/ReachMap";
 import { FleetShowcase } from "@/components/FleetShowcase";
 import { SectionLabel } from "@/components/SectionLabel";
 import { CallButton } from "@/components/CallButton";
@@ -143,6 +144,8 @@ export default function HomePage() {
       </section>
 
       <FleetShowcase />
+
+      <ReachMap />
 
       {/* FAQ */}
 

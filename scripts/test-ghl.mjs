@@ -40,6 +40,15 @@ for (const w of [390, 768, 1440]) {
   await p.locator("[data-filmband-toggle]").click();
   check("film band pause button", await p.evaluate(() => document.querySelector("[data-filmband-video]").paused));
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
+  // reach map
+  await p.locator("[data-reach]").scrollIntoViewIfNeeded(); await p.waitForTimeout(3200);
+  check("reach map: demo drive to Tartu", (await p.locator("[data-route]").getAttribute("d"))?.startsWith("M") && (await p.locator("[data-km]").innerText()) === "190");
+  await p.locator("[data-town][data-name='Kuressaare']").click(); await p.waitForTimeout(3000);
+  check("reach map: town button + ferry note", (await p.locator("[data-place]").innerText()) === "Kuressaare" && (await p.locator("[data-note]").innerText()).includes("praami"));
+  const mb = await p.locator(".reach-map").boundingBox();
+  await p.mouse.click(mb.x + mb.width * 0.62, mb.y + mb.height * 0.45); await p.waitForTimeout(3000);
+  check("reach map: click on map", (await p.locator("[data-place]").innerText()) !== "Kuressaare" && Number(await p.locator("[data-km]").innerText()) > 50);
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
   // tabs
   await p.focus("[role=tab][aria-selected=true]");
   await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown");

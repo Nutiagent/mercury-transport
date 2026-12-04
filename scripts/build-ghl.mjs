@@ -5,6 +5,7 @@
 // Output in ghl/dist/: head.html, head-inline.html, pages/*.html (paste into GHL), preview/*.html (local test).
 import fs from "fs";
 import path from "path";
+import ts from "typescript";
 
 const root = process.cwd();
 const app = path.join(root, ".next/server/app");
@@ -123,7 +124,11 @@ css += `
 .hl_page-preview--content .c-custom-code, .hl_page-preview--content .c-custom-code > div{padding:0!important;margin:0!important;max-width:none!important}
 `;
 fs.writeFileSync(path.join(out, "mercury.css"), css);
-fs.copyFileSync(path.join(root, "ghl/src/mercury.js"), path.join(out, "mercury.js"));
+// The reach map logic is shared with the Next site: transpile src/lib/reachMap.ts and put it in front of the runtime
+const reachSrc = fs.readFileSync(path.join(root, "src/lib/reachMap.ts"), "utf8");
+const reachJs = ts.transpileModule(reachSrc, { compilerOptions: { target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.CommonJS } }).outputText;
+const reachBundle = `/* reach map: generated from src/lib/reachMap.ts */\n(function () {\n  var exports = {};\n${reachJs}\n  window.MercuryReach = exports.initReachMap;\n})();\n`;
+fs.writeFileSync(path.join(out, "mercury.js"), reachBundle + fs.readFileSync(path.join(root, "ghl/src/mercury.js"), "utf8"));
 const js = fs.readFileSync(path.join(out, "mercury.js"), "utf8");
 
 fs.writeFileSync(

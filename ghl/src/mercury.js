@@ -198,7 +198,12 @@
     });
   }
 
-  function init() { header(); hero(); filmband(); chapters(); tabs(); fleet(); }
+  function reach() {
+    if (!window.MercuryReach) return;
+    document.querySelectorAll("[data-reach]").forEach(function (el) { window.MercuryReach(el); });
+  }
+
+  function init() { header(); hero(); filmband(); chapters(); tabs(); fleet(); reach(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
