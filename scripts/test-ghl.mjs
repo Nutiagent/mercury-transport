@@ -10,7 +10,8 @@ const b = await chromium.launch();
 const OFFLINE = !!process.env.OFFLINE_CDN;
 const stub = (p) => OFFLINE && p.route(/cloudfront\.net/, (r) => {
   const u = r.request().url();
-  if (u.endsWith(".mp4")) return r.fulfill({ path: "public/media/film-720.mp4", contentType: "video/mp4" });
+  // redirect to the local server, which answers range requests, so the scroll-scrubbed film can seek
+  if (u.endsWith(".mp4")) return r.fulfill({ status: 302, headers: { location: base + "/media/film-720.mp4", "access-control-allow-origin": "*" } });
   if (u.endsWith(".jpg")) return r.fulfill({ path: "public/media/film-poster.jpg", contentType: "image/jpeg" });
   return r.abort();
 });
@@ -36,11 +37,14 @@ for (const w of [390, 768, 1440]) {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); watch(p);
   await p.goto(base + "/", { waitUntil: "networkidle" });
   await p.waitForTimeout(2800);
-  check("hero: truck photo loaded", await p.evaluate(() => { const i = document.querySelector("[data-hero] img"); return i.complete && i.naturalWidth > 0; }));
-  check("hero: truck has driven in", await p.evaluate(() => { const r = document.querySelector(".hero-truck").getBoundingClientRect(); return r.right <= innerWidth + 2 && r.left > innerWidth * 0.3; }));
-  await p.evaluate(() => scrollTo(0, 300)); await p.waitForTimeout(300);
-  check("hero: scroll sets --p", await p.evaluate(() => parseFloat(document.querySelector("[data-hero]").style.getPropertyValue("--p")) > 0));
-  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200);
+  check("orbit hero: poster loaded", await p.evaluate(() => { const i = document.querySelector("[data-orbit] .orbit-poster"); return i.complete && i.naturalWidth > 0; }));
+  check("orbit hero: h1 + call button visible", await p.evaluate(() => { const s = document.querySelector("[data-orbit-step]"); return s.classList.contains("is-on") && !!s.querySelector("h1") && !!s.querySelector("a[href^='tel:']"); }));
+  await p.waitForFunction(() => document.querySelector("[data-orbit]").classList.contains("is-ready"), null, { timeout: 30000 }).catch(() => {});
+  check("orbit hero: film ready", await p.evaluate(() => document.querySelector("[data-orbit]").classList.contains("is-ready")));
+  await p.evaluate(() => { const r = document.querySelector("[data-orbit]"); scrollTo(0, (r.offsetHeight - innerHeight) * 0.5); }); await p.waitForTimeout(1200);
+  const mid = await p.evaluate(() => { const r = document.querySelector("[data-orbit]"); const v = r.querySelector("video"); const on = [...r.querySelectorAll("[data-orbit-step]")].map((s) => s.classList.contains("is-on")); return { t: v.currentTime, d: v.duration, on }; });
+  check("orbit hero: scroll turns the truck + caption", mid.t > mid.d * 0.3 && mid.t < mid.d * 0.7 && !mid.on[0] && mid.on[1], JSON.stringify(mid));
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400);
   // film band
   await p.locator("[data-filmband]").scrollIntoViewIfNeeded();
   await p.waitForFunction(() => { const v = document.querySelector("[data-filmband-video]"); return v && !v.paused && v.currentTime > 0.3; }, null, { timeout: 30000 }).catch(() => {});
@@ -106,7 +110,7 @@ for (const w of [390, 768, 1440]) {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const p = await ctx.newPage(); watch(p);
   await p.goto(base + "/", { waitUntil: "networkidle" }); await p.waitForTimeout(2000);
-  check("reduced motion: no scroll parallax", await p.evaluate(() => !document.querySelector("[data-hero]").style.getPropertyValue("--p")));
+  check("reduced motion: no scroll parallax", await p.evaluate(() => !document.querySelector("[data-orbit]").style.getPropertyValue("--p")));
   check("reduced motion: film does not autoplay", await p.evaluate(() => [...document.querySelectorAll("video")].every((v) => v.paused)));
   await ctx.close();
 }

@@ -207,7 +207,12 @@
     document.querySelectorAll("[data-truck3d]").forEach(function (el) { window.MercuryTruck3d(el); });
   }
 
-  function init() { header(); hero(); filmband(); chapters(); tabs(); fleet(); reach(); truck3d(); if (window.MercuryTilt) window.MercuryTilt(); }
+  function orbit() {
+    if (!window.MercuryOrbit) return;
+    document.querySelectorAll("[data-orbit]").forEach(function (el) { window.MercuryOrbit(el); });
+  }
+
+  function init() { header(); hero(); orbit(); filmband(); chapters(); tabs(); fleet(); reach(); truck3d(); if (window.MercuryTilt) window.MercuryTilt(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

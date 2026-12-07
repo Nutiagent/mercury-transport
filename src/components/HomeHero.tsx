@@ -1,8 +1,14 @@
 import { sceneConfig } from "@/config/scene";
+import { OrbitHero } from "./OrbitHero";
 import { TruckHero } from "./TruckHero";
 import { Hero as ThreeHero } from "./hero/Hero";
 
-/** Our own truck is the default hero. Set NEXT_PUBLIC_HERO_MODE=3d to use the real-time 3D truck instead. */
+/**
+ * Default hero: scrolling turns the camera around our Volvo (OrbitHero).
+ * NEXT_PUBLIC_HERO_MODE=truck brings back the drive-in photo hero, =3d the real-time 3D scene.
+ */
 export function HomeHero() {
-  return sceneConfig.heroMode === "3d" ? <ThreeHero /> : <TruckHero />;
+  if (sceneConfig.heroMode === "3d") return <ThreeHero />;
+  if (process.env.NEXT_PUBLIC_HERO_MODE === "truck") return <TruckHero />;
+  return <OrbitHero />;
 }
