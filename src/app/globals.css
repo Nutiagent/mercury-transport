@@ -373,8 +373,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .orbit-frame {
   /* phone: truck in the upper part, copy below */
   left: 50%; top: calc(var(--header-h) - 2svh);
-  width: 175vw; aspect-ratio: 16 / 9;
-  transform: translateX(-50%);
+  width: 128vw; aspect-ratio: 16 / 9;
+  transform: translateX(calc(-50% - var(--p, 0) * 7vw));
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .orbit-frame { width: 130vw; }
@@ -408,7 +408,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   transition: opacity .45s ease, transform .6s cubic-bezier(.2,.7,.2,1);
 }
 .orbit-step.is-on { opacity: 1; transform: none; pointer-events: auto; }
-.orbit-caption { left: var(--gutter); right: var(--gutter); bottom: 2.5rem; }
+.orbit-caption { left: var(--gutter); right: var(--gutter); bottom: max(2.5rem, 18svh); }
 @media (min-width: 1024px) {
   .orbit-caption { right: auto; bottom: auto; top: 50%; translate: 0 -50%; }
 }
