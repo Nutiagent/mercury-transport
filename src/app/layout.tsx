@@ -6,6 +6,7 @@ import "./globals.css";
 import { analytics, site } from "@/config/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { TiltInit } from "@/components/TiltInit";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationJsonLd } from "@/lib/structured-data";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <TiltInit />
         <JsonLd data={organizationJsonLd()} />
         {analytics.plausibleDomain && (
           <Script defer data-domain={analytics.plausibleDomain} src="https://plausible.io/js/script.js" strategy="afterInteractive" />

@@ -56,7 +56,7 @@ export function PhotoChapters() {
 
       <div className="hidden lg:col-span-7 lg:block">
         <div className="sticky top-[calc(var(--header-h)+2rem)] h-[calc(100svh-var(--header-h)-4rem)]">
-          <figure className="relative h-full overflow-hidden bg-carbon">
+          <figure data-tilt="3" className="relative h-full overflow-hidden bg-carbon">
             {process.map((p, i) => {
               const ph = photos[p.photo];
               return (

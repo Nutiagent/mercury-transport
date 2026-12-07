@@ -136,7 +136,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="mt-4 text-bone-dim text-pretty">Nende andmetega saame kõige kiiremini hinna ja aja paika.</p>
           </div>
           <ol className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:col-span-8">
-            {s.checklist.map((c, i) => (
+            {s.checklist.map((c) => (
               <li key={c} className="flex min-h-24 gap-4 bg-carbon p-5">
                 <span aria-hidden className="mt-2 size-1.5 shrink-0 bg-signal" />
                 <span className="leading-snug">{c}</span>

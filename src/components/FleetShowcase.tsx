@@ -105,7 +105,7 @@ export function FleetShowcase({ id = "autopark" }: { id?: string }) {
             aria-label={`${v.name}: ${v.type}`}
             className="mt-px grid border border-line bg-carbon lg:grid-cols-12"
           >
-            <div className="relative aspect-[4/3] overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
+            <div data-tilt="4" className="relative aspect-[4/3] overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
               <img
                 src={v.photo.src}
                 srcSet={srcSet(v.photo)}

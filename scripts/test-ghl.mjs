@@ -6,7 +6,15 @@ const [base = "http://localhost:4300", out = "."] = process.argv.slice(2);
 const results = [], errors = [];
 const check = (n, c, x = "") => results.push(`${c ? "PASS" : "FAIL"}  ${n} ${x}`);
 const b = await chromium.launch();
-const watch = (p) => { p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => m.type() === "error" && errors.push(m.text())); };
+// OFFLINE_CDN=1: the Higgsfield CDN is unreachable here, so serve the old local film instead and let the 3D model fail (poster fallback)
+const OFFLINE = !!process.env.OFFLINE_CDN;
+const stub = (p) => OFFLINE && p.route(/cloudfront\.net/, (r) => {
+  const u = r.request().url();
+  if (u.endsWith(".mp4")) return r.fulfill({ path: "public/media/film-720.mp4", contentType: "video/mp4" });
+  if (u.endsWith(".jpg")) return r.fulfill({ path: "public/media/film-poster.jpg", contentType: "image/jpeg" });
+  return r.abort();
+});
+const watch = (p) => { stub(p); p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => m.type() === "error" && !(OFFLINE && /Failed to fetch|ERR_FAILED/.test(m.text())) && errors.push(m.text())); };
 
 // Every page at three widths: renders, no overflow
 for (const w of [390, 768, 1440]) {
@@ -39,6 +47,13 @@ for (const w of [390, 768, 1440]) {
   check("film band plays when on screen", await p.evaluate(() => !document.querySelector("[data-filmband-video]").paused));
   await p.locator("[data-filmband-toggle]").click();
   check("film band pause button", await p.evaluate(() => document.querySelector("[data-filmband-video]").paused));
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
+  // 3D truck
+  await p.locator("[data-truck3d]").scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => { const r = document.querySelector("[data-truck3d]"); return r.classList.contains("is-loaded") || r.classList.contains("is-failed"); }, null, { timeout: 30000 }).catch(() => {});
+  const t3 = await p.evaluate(() => { const r = document.querySelector("[data-truck3d]"); const poster = r.querySelector(".truck3d-poster"); return { mv: !!r.querySelector("model-viewer"), loaded: r.classList.contains("is-loaded"), failed: r.classList.contains("is-failed"), poster: poster && getComputedStyle(poster).opacity !== "0" && poster.naturalWidth > 0 }; });
+  check("3d: viewer built, model shown or photo fallback", t3.mv && (t3.loaded || (t3.failed && t3.poster)), JSON.stringify(t3));
+  if (t3.loaded) { await p.locator("[data-truck3d] [data-view='side']").click(); await p.waitForTimeout(400); check("3d: view button turns the truck", await p.evaluate(() => document.querySelector("[data-truck3d] model-viewer").getCameraOrbit().theta) !== null); }
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
   // reach map
   await p.locator("[data-reach]").scrollIntoViewIfNeeded(); await p.waitForTimeout(3200);

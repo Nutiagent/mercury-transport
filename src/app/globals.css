@@ -303,6 +303,55 @@ body {
   to { transform: scale(1.8); opacity: 0; }
 }
 
+/* ───────────────────────── 3D truck ───────────────────────── */
+.truck3d-floor {
+  background:
+    radial-gradient(55% 45% at 66% 58%, rgb(255 91 26 / 0.14), transparent 70%),
+    linear-gradient(180deg, transparent 0 62%, rgb(255 255 255 / 0.025) 62% 100%);
+}
+.truck3d-glow {
+  background: radial-gradient(45% 30% at 50% 78%, rgb(255 91 26 / 0.22), transparent 70%);
+  filter: blur(10px);
+}
+.truck3d-mv {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-color: transparent;
+  outline: none;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.truck3d.is-loaded .truck3d-mv { opacity: 1; }
+.truck3d-poster { transition: opacity 0.6s; }
+.truck3d.is-loaded .truck3d-poster { opacity: 0; }
+.truck3d.is-failed .truck3d-hint { display: none; }
+
+/* ───────────────────────── 3D tilt ───────────────────────── */
+[data-tilt] {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out-expo);
+  will-change: transform;
+}
+[data-tilt].is-tilting { transition-duration: 0.12s; }
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(40% 40% at var(--gx) var(--gy), rgb(255 255 255 / 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 2;
+}
+[data-tilt].is-tilting::after { opacity: 1; }
+
 /* Native details/summary */
 details > summary {
   list-style: none;

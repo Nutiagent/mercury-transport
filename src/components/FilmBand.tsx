@@ -5,12 +5,12 @@ import { site } from "@/config/site";
 import { CallButton } from "./CallButton";
 
 const FILM = {
-  desktop: "/media/film-1080.mp4",
-  tablet: "/media/film-720.mp4",
-  mobile: "/media/film-mobile.mp4",
-  poster: "/media/film-poster.jpg",
-  posterMobile: "/media/film-poster-mobile.jpg",
-  alt: "Puksiirauto saabub öösel vihmas ja tõstab avariilise auto platvormile",
+  desktop: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/8f59316f-ce2e-446f-96b6-307644becb3b.mp4",
+  tablet: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/5ffd172a-5fe3-4af6-91fc-d5fce2a25c25.mp4",
+  mobile: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/7d2f957a-ee53-44dd-98f6-466e728b6846.mp4",
+  poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/78d8b221-8777-484f-901e-7c345a072980.jpg",
+  posterMobile: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/7a9ddbe5-912b-49e4-bc01-374f71683aff.jpg",
+  alt: "Mercury punane Volvo kraanaga puksiirauto saabub öösel udusel metsateel, tuled põlemas",
 };
 
 /**

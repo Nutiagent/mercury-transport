@@ -202,7 +202,12 @@
     document.querySelectorAll("[data-reach]").forEach(function (el) { window.MercuryReach(el); });
   }
 
-  function init() { header(); hero(); filmband(); chapters(); tabs(); fleet(); reach(); }
+  function truck3d() {
+    if (!window.MercuryTruck3d) return;
+    document.querySelectorAll("[data-truck3d]").forEach(function (el) { window.MercuryTruck3d(el); });
+  }
+
+  function init() { header(); hero(); filmband(); chapters(); tabs(); fleet(); reach(); truck3d(); if (window.MercuryTilt) window.MercuryTilt(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

@@ -79,7 +79,7 @@ export function ServiceSelector() {
             tabIndex={0}
             className="relative h-full overflow-hidden border border-line bg-graphite"
           >
-            <div className="relative aspect-[16/9] overflow-hidden">
+            <div data-tilt="5" className="relative aspect-[16/9] overflow-hidden">
               <img
                 src={servicePhoto[s.slug].srcSm}
                 srcSet={`${servicePhoto[s.slug].srcSm} 960w, ${servicePhoto[s.slug].src} 1920w`}

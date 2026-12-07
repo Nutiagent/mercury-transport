@@ -6,6 +6,7 @@ import { ServiceSelector } from "@/components/ServiceSelector";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
 import { FilmBand } from "@/components/FilmBand";
+import { Truck3D } from "@/components/Truck3D";
 import { ReachMap } from "@/components/ReachMap";
 import { FleetShowcase } from "@/components/FleetShowcase";
 import { SectionLabel } from "@/components/SectionLabel";
@@ -144,6 +145,8 @@ export default function HomePage() {
       </section>
 
       <FleetShowcase />
+
+      <Truck3D />
 
       <ReachMap />
 
