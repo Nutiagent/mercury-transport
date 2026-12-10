@@ -219,6 +219,12 @@ function initOrbitHero(root) {
         showSteps(0);
         return () => { };
     }
+    // Phones and tablets: iOS/Android will not reliably seek a video that never played, so scrub
+    // pre-cut frames (sprite sheets) on a canvas instead. Desktop keeps the sharper video.
+    const canvas = root.querySelector("[data-orbit-canvas]");
+    const touch = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024;
+    if (canvas && touch && root.dataset.sprites)
+        return spriteMode(root, canvas, showSteps);
     const narrow = window.innerWidth < 768;
     video.src = (narrow ? video.dataset.srcMobile : video.dataset.srcDesktop) || "";
     video.muted = true;
@@ -282,6 +288,78 @@ function initOrbitHero(root) {
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onScroll);
         window.removeEventListener("touchstart", unlock);
+        cancelAnimationFrame(raf);
+        delete root.dataset.orbitReady;
+    };
+}
+function spriteMode(root, canvas, showSteps) {
+    const urls = (root.dataset.sprites || "").split(",");
+    const cols = Number(root.dataset.spriteCols) || 4;
+    const rows = Number(root.dataset.spriteRows) || 6;
+    const fw = Number(root.dataset.frameW) || 720;
+    const fh = Number(root.dataset.frameH) || 406;
+    const perSheet = cols * rows;
+    const total = urls.length * perSheet;
+    const ctx = canvas.getContext("2d");
+    canvas.width = fw;
+    canvas.height = fh;
+    const sheets = urls.map(() => null);
+    let frame = -1;
+    let target = 0;
+    let raf = 0;
+    const draw = (i) => {
+        const sheet = sheets[Math.floor(i / perSheet)];
+        if (!sheet || !ctx)
+            return false;
+        const k = i % perSheet;
+        ctx.drawImage(sheet, (k % cols) * fw, Math.floor(k / cols) * fh, fw, fh, 0, 0, fw, fh);
+        frame = i;
+        return true;
+    };
+    const render = () => {
+        raf = 0;
+        if (target !== frame)
+            draw(target);
+    };
+    const progress = () => {
+        const r = root.getBoundingClientRect();
+        const travel = root.offsetHeight - window.innerHeight;
+        return travel > 0 ? Math.min(1, Math.max(0, -r.top / travel)) : 0;
+    };
+    const onScroll = () => {
+        const p = progress();
+        root.style.setProperty("--p", p.toFixed(4));
+        showSteps(p);
+        target = Math.min(total - 1, Math.round(p * (total - 1)));
+        if (!raf)
+            raf = requestAnimationFrame(render);
+    };
+    const load = (n) => {
+        if (n >= urls.length)
+            return;
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => {
+            sheets[n] = img;
+            if (n === 0)
+                root.classList.add("is-ready");
+            frame = -1;
+            onScroll();
+            load(n + 1);
+        };
+        img.onerror = () => { if (n === 0)
+            root.classList.add("is-failed"); };
+        img.src = urls[n];
+    };
+    canvas.hidden = false;
+    root.classList.add("is-sprites");
+    load(0);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+    return () => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
         cancelAnimationFrame(raf);
         delete root.dataset.orbitReady;
     };
