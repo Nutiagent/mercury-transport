@@ -128,6 +128,7 @@ fs.writeFileSync(path.join(out, "mercury.css"), css);
 const shared = [
   ["src/lib/reachMap.ts", "initReachMap", "MercuryReach"],
   ["src/lib/orbitHero.ts", "initOrbitHero", "MercuryOrbit"],
+  ["src/lib/heroClock.ts", "initHeroClock", "MercuryClock"],
   ["src/lib/truck3d.ts", "initTruck3d", "MercuryTruck3d"],
   ["src/lib/tilt.ts", "initTilt", "MercuryTilt"],
 ];

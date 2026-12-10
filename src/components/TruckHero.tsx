@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- plain <img> keeps the markup portable to the static GHL export */
 import { useEffect, useRef } from "react";
+import { initHeroClock } from "@/lib/heroClock";
 import { site } from "@/config/site";
 import { Arrow, LinkButton } from "./Button";
 import { CallButton } from "./CallButton";
@@ -10,10 +11,13 @@ import { CallButton } from "./CallButton";
  * Home hero: our own red Volvo, cut out of the owner's photo, rolls onto a dark stage.
  * Headlights and the roof beacon come on once it stops; scrolling pushes the truck towards the viewer.
  * Scroll and pointer only set CSS variables (--p, --mx, --my) on the section; all movement is CSS.
+ * After dark in Tallinn the stage turns to night (src/lib/heroClock.ts).
  * Mirrored in ghl/src/mercury.js (data-hero).
  */
 export function TruckHero() {
   const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => (ref.current ? initHeroClock(ref.current) : undefined), []);
 
   useEffect(() => {
     const el = ref.current;
@@ -90,8 +94,9 @@ export function TruckHero() {
           </div>
         </div>
 
-        <p className="hero-note relative z-10 mt-2 pb-10 text-sm text-steel-2 lg:absolute lg:bottom-10 lg:left-[var(--gutter)] lg:mt-0 lg:pb-0">
-          Sama number on meie autode küljel. <span className="text-bone">Tallinn ja kogu Eesti.</span>
+        <p className="hero-note relative z-10 flex items-center gap-2.5 mt-2 pb-10 text-sm text-steel-2 lg:absolute lg:bottom-10 lg:left-[var(--gutter)] lg:mt-0 lg:pb-0">
+          <span className="hero-live-dot" aria-hidden />
+          <span data-clock>Sama number on meie autode küljel. Tallinn ja kogu Eesti.</span>
         </p>
       </div>
     </section>

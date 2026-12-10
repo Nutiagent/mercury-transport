@@ -1,17 +1,12 @@
-import Link from "next/link";
-import Image from "next/image";
 import { HomeHero } from "@/components/HomeHero";
 import { PhotoChapters } from "@/components/PhotoChapters";
-import { ServiceSelector } from "@/components/ServiceSelector";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
 import { FilmBand } from "@/components/FilmBand";
-import { Truck3D } from "@/components/Truck3D";
 import { ReachMap } from "@/components/ReachMap";
 import { FleetShowcase } from "@/components/FleetShowcase";
 import { SectionLabel } from "@/components/SectionLabel";
 import { CallButton } from "@/components/CallButton";
-import { Arrow } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
 import { generalFaqs } from "@/content/general";
 import { site } from "@/config/site";
@@ -45,26 +40,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Service overview + selector */}
-      <section id="teenused" aria-labelledby="services-title" className="relative bg-ink py-24 md:py-32">
-        <div className="wrap">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <SectionLabel>Teenused</SectionLabel>
-              <h2 id="services-title" className="display mt-6 text-[clamp(2.4rem,6vw,4.8rem)]">
-                Mis vajab vedamist?
-              </h2>
-            </div>
-            <p className="max-w-md text-lg leading-relaxed text-bone-dim text-pretty lg:col-span-5 lg:justify-self-end">
-              Rikkis auto, ostetud sõiduk, minikopp või muu mahukas veos. Vali teenus ja vaata, kuidas saame aidata.
-            </p>
-          </div>
-          <div className="mt-14 md:mt-20">
-            <ServiceSelector />
-          </div>
-        </div>
-      </section>
-
       {/* Film band: night recovery, plays only while on screen */}
       <FilmBand
         title="Jäid öösel teele seisma?"
@@ -91,62 +66,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Company introduction — full-bleed editorial image */}
-      <section aria-labelledby="about-title" className="relative isolate overflow-hidden bg-ink">
-        <div className="relative h-[70svh] min-h-[480px] w-full md:h-[88svh]">
-          <Image
-            src={photos.lineup.src}
-            alt={photos.lineup.alt}
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/40" />
-          <div className="absolute inset-x-0 bottom-0">
-            <div className="wrap pb-12 md:pb-20">
-              <SectionLabel className="text-bone/80">
-                Ettevõttest
-              </SectionLabel>
-              <h2 id="about-title" className="display mt-6 max-w-[14ch] text-[clamp(2.6rem,7vw,6.4rem)]">
-                Teel alates {site.foundedYear}. aastast.
-              </h2>
-            </div>
-          </div>
-        </div>
-        <div className="wrap grid gap-12 pb-24 pt-4 md:pb-32 lg:grid-cols-12">
-          <div className="space-y-5 text-lg leading-relaxed text-bone-dim text-pretty lg:col-span-6">
-            <p>
-              Mercury Transport on Tallinnas tegutsev puksiirabi- ja veoettevõte. Aitame inimesi ja ettevõtteid, kelle sõiduk
-              on jäänud teele seisma, ning veame autosid, ehitustehnikat ja muid veoseid üle kogu Eesti.
-            </p>
-            <p>Kõik veetavad sõidukid ja ehitustehnika on kaetud veoseveo vastutuskindlustusega.</p>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <dl className="divide-y divide-line border-y border-line">
-              {[
-                ["Ärinimi", site.legalName],
-                ["Registrikood", site.registryCode],
-                ["Asukoht", "Tallinn, Eesti"],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-6 py-4">
-                  <dt className="label pt-1 text-steel">{k}</dt>
-                  <dd className="text-right font-mono text-sm">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link
-              href="/ettevottest"
-              className="group/btn mt-8 inline-flex min-h-12 items-center gap-2 font-semibold underline decoration-line underline-offset-8 hover:decoration-signal"
-            >
-              Loe ettevõttest <Arrow />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <FleetShowcase />
-
-      <Truck3D />
 
       <ReachMap />
 
