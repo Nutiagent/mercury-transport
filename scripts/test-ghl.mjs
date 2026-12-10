@@ -32,6 +32,19 @@ for (const w of [390, 768, 1440]) {
   await ctx.close();
 }
 
+// Phone: the orbit hero scrubs sprite frames on a canvas (no video seeking on iOS)
+{
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage(); watch(p);
+  await p.goto(base + "/", { waitUntil: "networkidle" });
+  await p.waitForFunction(() => document.querySelector("[data-orbit]").classList.contains("is-ready"), null, { timeout: 30000 }).catch(() => {});
+  const ph = await p.evaluate(() => { const r = document.querySelector("[data-orbit]"); const c = r.querySelector("canvas"); return { sprites: r.classList.contains("is-sprites"), ready: r.classList.contains("is-ready"), canvas: !!c && !c.hidden && c.width > 0 && getComputedStyle(c).opacity === "1" }; });
+  check("phone orbit hero: sprite canvas ready", ph.sprites && ph.ready && ph.canvas, JSON.stringify(ph));
+  await p.evaluate(() => { const r = document.querySelector("[data-orbit]"); scrollTo(0, (r.offsetHeight - innerHeight) * 0.5); }); await p.waitForTimeout(800);
+  check("phone orbit hero: scroll switches caption", await p.evaluate(() => [...document.querySelectorAll("[data-orbit-step]")][1].classList.contains("is-on")));
+  await ctx.close();
+}
+
 // Desktop interactions
 {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); watch(p);

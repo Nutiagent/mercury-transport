@@ -15,6 +15,13 @@ export const ORBIT = {
   desktop: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/4aaa817c-84c5-487c-a380-c78af4f84bfd.mp4",
   mobile: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/080be9a0-4c81-40af-b88c-6818f1f181f7.mp4",
   poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/e137785f-bf9f-41fe-a34c-637880f3a693.jpg",
+  /** 96 frames (12 fps) cut into 4 sheets of 4×6 frames, 720×406 each: used on phones and tablets */
+  sprites: [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/216199d1-958f-4f3e-9be0-95dd5df01a47.jpg",
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/99e974d1-12c3-4ef4-a4d9-978de60d096a.jpg",
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/ba7f3216-898c-4d31-ad66-b02bb0d3b705.jpg",
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/0c4782c5-f96b-45b2-b8b7-6b05dc251a07.jpg",
+  ],
   posterSm: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/3c3594ec-feb8-449f-a635-b75119b058c5.jpg",
 };
 
@@ -23,7 +30,15 @@ export function OrbitHero() {
   useEffect(() => (ref.current ? initOrbitHero(ref.current) : undefined), []);
 
   return (
-    <section ref={ref} data-orbit aria-labelledby="hero-title" className="orbit relative bg-ink">
+    <section
+      ref={ref}
+      data-orbit
+      data-sprites={ORBIT.sprites.join(",")}
+      data-sprite-cols="4"
+      data-sprite-rows="6"
+      data-frame-w="720"
+      data-frame-h="406"
+      aria-labelledby="hero-title" className="orbit relative bg-ink">
       <div className="orbit-stage sticky top-0 isolate h-[100svh] overflow-hidden">
         <div aria-hidden className="orbit-frame absolute">
           <img
@@ -45,6 +60,7 @@ export function OrbitHero() {
             tabIndex={-1}
             className="orbit-video absolute inset-0 size-full object-cover"
           />
+          <canvas data-orbit-canvas hidden className="orbit-video absolute inset-0 size-full object-cover" />
         </div>
         <div aria-hidden className="orbit-shade absolute inset-0" />
 

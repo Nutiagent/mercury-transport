@@ -391,6 +391,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .orbit-video { opacity: 0; transition: opacity .5s ease; }
 .orbit.is-ready .orbit-video { opacity: 1; }
 .orbit.is-failed .orbit-video { display: none; }
+.orbit.is-sprites video.orbit-video { display: none; }
 .orbit-shade {
   background:
     linear-gradient(180deg, rgb(11 11 12 / .6) 0, transparent 22%, transparent 42%, rgb(11 11 12 / .92) 68%),
