@@ -164,7 +164,7 @@ export function Hero() {
         {/* Technical overlay labels */}
         <div data-overlay aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+1rem)] hidden lg:block">
           <div className="wrap flex justify-between">
-            <span className="label text-steel">Reg. 14063837 · Tallinn / EE</span>
+            <span className="label text-steel">Tallinn / EE</span>
             <span className="label flex items-center gap-2 text-steel-2">
               <span className="beacon size-1.5 rounded-full bg-amber" /> Valves 24/7
             </span>

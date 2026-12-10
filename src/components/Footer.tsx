@@ -62,14 +62,6 @@ export function Footer() {
               <dt className="sr-only">Ärinimi</dt>
               <dd className="text-bone">{site.legalName}</dd>
             </div>
-            <div className="flex gap-2">
-              <dt className="text-steel">Registrikood</dt>
-              <dd className="font-mono">{site.registryCode}</dd>
-            </div>
-            <div className="flex gap-2">
-              <dt className="text-steel">KMKR</dt>
-              <dd className="font-mono">{site.vatNumber}</dd>
-            </div>
             <div>
               <dt className="text-steel">E-post</dt>
               <dd>

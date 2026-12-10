@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionLabel } from "@/components/SectionLabel";
 import { CtaBand } from "@/components/CtaBand";
-import { Arrow } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/config/site";
-import { services } from "@/content/services";
 import { photos } from "@/content/fleet";
 import { FleetShowcase } from "@/components/FleetShowcase";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
@@ -102,25 +99,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* What we do + company record */}
+      {/* Fleet + company record */}
       <FleetShowcase />
 
       <section className="bg-ink py-24 md:py-32">
         <div className="wrap grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <SectionLabel>Teenused</SectionLabel>
-            <ul className="mt-8 border-t border-line">
-              {services.map((s) => (
-                <li key={s.slug} className="border-b border-line">
-                  <Link href={`/teenused/${s.slug}`} className="group/btn flex min-h-20 items-center gap-5 py-4 hover:text-signal">
-                    <span className="display-condensed text-[clamp(1.8rem,4vw,2.6rem)] uppercase">{s.shortTitle}</span>
-                    <Arrow className="ml-auto" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <aside aria-labelledby="record-title" className="lg:col-span-5 lg:col-start-8">
+          <aside aria-labelledby="record-title" className="lg:col-span-7">
             <div className="border border-line">
               <div className="flex items-center justify-between border-b border-line px-6 py-4">
                 <h2 id="record-title" className="label text-steel">
@@ -132,8 +116,6 @@ export default function AboutPage() {
                 {[
                   ["Kaubamärk", site.brand],
                   ["Ärinimi", site.legalName],
-                  ["Registrikood", site.registryCode],
-                  ["KMKR number", site.vatNumber],
                   ["Registreeritud", "9. juuni 2016"],
                   ["Asukoht", "Tallinn"],
                   ["Telefon", site.phone.display],

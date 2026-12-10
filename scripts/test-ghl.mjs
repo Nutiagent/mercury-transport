@@ -60,12 +60,6 @@ for (const w of [390, 768, 1440]) {
   await p.mouse.click(mb.x + mb.width * 0.62, mb.y + mb.height * 0.45); await p.waitForTimeout(3000);
   check("reach map: click on map", (await p.locator("[data-place]").innerText()) !== "Kuressaare" && Number(await p.locator("[data-km]").innerText()) > 50);
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
-  // tabs (service selector lives on /teenused)
-  await p.goto(base + "/teenused", { waitUntil: "networkidle" });
-  await p.focus("[role=tab][aria-selected=true]");
-  await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown");
-  check("tabs: arrow keys", (await p.locator("[role=tab][aria-selected=true]").innerText()).toLowerCase().includes("ehitustehnika"));
-  check("tabs: one visible panel, correct link", (await p.locator("[role=tabpanel]:not([hidden])").count()) === 1 && (await p.locator("[role=tabpanel]:not([hidden]) a", { hasText: "Loe lähemalt" }).getAttribute("href")) === "/ehitustehnika-vedu");
   // chapters
   await p.goto(base + "/", { waitUntil: "networkidle" });
   await p.evaluate(() => { const el = document.querySelector("li[data-index='2']"); scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight * 0.3); });

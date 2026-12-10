@@ -14,8 +14,6 @@ export const site = {
   url: siteUrl,
   brand: "Mercury Transport",
   legalName: "MERCURY TRANSPORTATIONS OÜ",
-  registryCode: "14063837",
-  vatNumber: "EE101927697",
   founded: "2016-06-09",
   foundedYear: 2016,
   phone: {

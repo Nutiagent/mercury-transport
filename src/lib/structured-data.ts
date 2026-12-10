@@ -13,8 +13,6 @@ export function organizationJsonLd() {
     image: `${site.url}/og.jpg`,
     telephone: site.phone.e164,
     email: site.email,
-    vatID: site.vatNumber,
-    identifier: { "@type": "PropertyValue", propertyID: "Äriregistri kood", value: site.registryCode },
     foundingDate: site.founded,
     address: {
       "@type": "PostalAddress",

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
+import Image from "next/image";
 
-import { photos } from "@/content/fleet";
+import { photos, servicePhoto } from "@/content/fleet";
 import { CtaBand } from "@/components/CtaBand";
 import { CallButton } from "@/components/CallButton";
+import { Arrow } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
-import { ServiceSelector } from "@/components/ServiceSelector";
+import { services } from "@/content/services";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -33,20 +36,46 @@ export default function ServicesPage() {
         imageAlt={photos.lineup.alt}
       />
 
-      <section id="vali" aria-labelledby="services-title" className="relative bg-ink py-20 md:py-28">
-        <div className="wrap">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <h2 id="services-title" className="display text-[clamp(2.4rem,6vw,4.8rem)] lg:col-span-7">
-              Mis vajab vedamist?
-            </h2>
-            <p className="max-w-md text-lg leading-relaxed text-bone-dim text-pretty lg:col-span-5 lg:justify-self-end">
-              Rikkis auto, ostetud sõiduk, minikopp või muu mahukas veos. Vali teenus ja vaata, kuidas saame aidata.
-            </p>
-          </div>
-          <div className="mt-12 md:mt-16">
-            <ServiceSelector />
-          </div>
-        </div>
+      <section aria-label="Teenuste nimekiri" className="bg-ink">
+        <ul className="wrap divide-y divide-line">
+          {services.map((s, i) => (
+            <li key={s.slug}>
+              <Link
+                href={`/teenused/${s.slug}`}
+                className="group grid gap-8 py-14 md:grid-cols-12 md:items-center md:gap-10 md:py-20"
+              >
+                <div className={`md:col-span-6 ${i % 2 ? "md:order-2 md:col-start-7" : ""}`}>
+                  <div className="relative aspect-[16/10] overflow-hidden border border-line">
+                    <Image
+                      src={servicePhoto[s.slug].src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+                    />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+                  </div>
+                </div>
+                <div className={`md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}>
+                  <p className="label flex items-center gap-3 text-steel">
+                    {s.urgent && (
+                      <span className="flex items-center gap-1.5 text-amber">
+                        <span aria-hidden className="beacon size-1.5 rounded-full bg-amber" /> 24/7
+                      </span>
+                    )}
+                  </p>
+                  <h2 className="display mt-4 text-[clamp(2rem,4.4vw,3.4rem)] transition-colors group-hover:text-signal">
+                    {s.title}
+                  </h2>
+                  <p className="mt-5 max-w-md text-lg leading-relaxed text-bone-dim text-pretty">{s.summary}</p>
+                  <span className="group/btn mt-8 inline-flex min-h-12 items-center gap-2 font-semibold underline decoration-line underline-offset-8 group-hover:decoration-signal">
+                    Vaata teenust <Arrow />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <CtaBand />

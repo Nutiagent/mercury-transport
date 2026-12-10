@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           <article className="max-w-3xl space-y-5 text-[1.05rem] leading-relaxed text-bone-dim text-pretty lg:col-span-8 [&_strong]:text-bone [&_a]:text-bone [&_a]:underline [&_a]:underline-offset-4">
             <H2>Vastutav töötleja</H2>
             <p>
-              <strong>{site.legalName}</strong> (registrikood {site.registryCode}), Tallinn. Küsimuste korral kirjuta{" "}
+              <strong>{site.legalName}</strong>, Tallinn. Küsimuste korral kirjuta{" "}
               <a href={`mailto:${site.email}`}>{site.email}</a> või helista <a href={site.phone.href}>{site.phone.display}</a>.
             </p>
 

@@ -70,10 +70,6 @@ export default function ContactPage() {
                   <dt className="label text-steel">Ettevõte</dt>
                   <dd className="mt-2 text-bone-dim">
                     {site.legalName}
-                    <br />
-                    Registrikood {site.registryCode}
-                    <br />
-                    KMKR {site.vatNumber}
                   </dd>
                 </div>
               </dl>

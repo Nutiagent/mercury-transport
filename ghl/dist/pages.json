@@ -4,62 +4,62 @@
     "path": "/",
     "title": "Mercury Transport — puksiirabi ja veod üle Eesti",
     "description": "Mercury Transport pakub ööpäevaringset puksiirabi, sõidukite ja ehitustehnika vedu ning muid haagisvedusid üle kogu Eesti. Helista +372 5685 5138.",
-    "bytes": 90284
+    "bytes": 88681
   },
   {
     "page": "teenused",
     "path": "/teenused",
     "title": "Teenused | Mercury Transport",
     "description": "Puksiirabi 24/7, sõidukite transport, ehitustehnika vedu ja muud haagisveod üle Eesti. Vaata teenuseid ja küsi pakkumist.",
-    "bytes": 31182
+    "bytes": 22966
   },
   {
     "page": "puksiirabi",
     "path": "/puksiirabi",
     "title": "Puksiirabi ja autoabi | Mercury Transport",
     "description": "Ööpäevaringne puksiirabi ja autoabi Tallinnas ja üle Eesti. Avariijärgne äravedu ja rikkis sõidukite vedu. Helista +372 5685 5138.",
-    "bytes": 32235
+    "bytes": 31918
   },
   {
     "page": "soidukite-vedu",
     "path": "/soidukite-vedu",
     "title": "Sõidukite transport | Mercury Transport",
     "description": "Sõidukite transport platvormil üle Eesti: ostetud autod, hooldusesse veod ja sõidukid ilma ülevaatuseta. Küsi pakkumist.",
-    "bytes": 28512
+    "bytes": 28195
   },
   {
     "page": "ehitustehnika-vedu",
     "path": "/ehitustehnika-vedu",
     "title": "Ehitustehnika vedu | Mercury Transport",
     "description": "Ehitustehnika vedu: minikopad, laadurid ja muu kompaktne eritehnika objektile ja objektilt üle Eesti. Küsi pakkumist.",
-    "bytes": 28900
+    "bytes": 28583
   },
   {
     "page": "haagisveod",
     "path": "/haagisveod",
     "title": "Muud haagisveod | Mercury Transport",
     "description": "Haagisveod üle Eesti: seadmed, materjalid, haagised ja muud mahukad veosed avatud platvormil. Küsi pakkumist.",
-    "bytes": 28631
+    "bytes": 28314
   },
   {
     "page": "ettevottest",
     "path": "/ettevottest",
     "title": "Ettevõttest | Mercury Transport",
     "description": "Mercury Transport (MERCURY TRANSPORTATIONS OÜ) on 2016. aastal Tallinnas asutatud puksiirabi- ja veoettevõte, mis teeb vedusid üle kogu Eesti.",
-    "bytes": 38756
+    "bytes": 35831
   },
   {
     "page": "kontakt",
     "path": "/kontakt",
     "title": "Kontakt ja hinnapäring | Mercury Transport",
     "description": "Küsi pakkumist puksiirabile, sõidukite või ehitustehnika veole. Kiire abi korral helista ööpäevaringselt +372 5685 5138.",
-    "bytes": 15722
+    "bytes": 15358
   },
   {
     "page": "privaatsus",
     "path": "/privaatsus",
     "title": "Privaatsusteave | Mercury Transport",
     "description": "Kuidas Mercury Transport kasutab veebilehe päringuvormi kaudu saadetud isikuandmeid.",
-    "bytes": 15501
+    "bytes": 15160
   }
 ]

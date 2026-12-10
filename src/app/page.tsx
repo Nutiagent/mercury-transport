@@ -9,7 +9,6 @@ import { SectionLabel } from "@/components/SectionLabel";
 import { CallButton } from "@/components/CallButton";
 import { JsonLd } from "@/components/JsonLd";
 import { generalFaqs } from "@/content/general";
-import { site } from "@/config/site";
 import { photos } from "@/content/fleet";
 import { faqJsonLd } from "@/lib/structured-data";
 
@@ -17,28 +16,6 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-
-      {/* Statement */}
-      <section aria-label="Mercury lühidalt" className="relative border-b border-line bg-ink py-20 md:py-28">
-        <div className="wrap grid gap-12 lg:grid-cols-12">
-          <p className="display text-[clamp(2rem,5.2vw,4.6rem)] leading-[0.98] text-pretty lg:col-span-10">
-            Puksiirauto, platvormautod ja haagised. <span className="text-steel-2">Üks number, mis vastab ka öösel.</span>
-          </p>
-          <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4 lg:col-span-12">
-            {[
-              ["Tööaeg", "24/7"],
-              ["Piirkond", "Kogu Eesti"],
-              ["Tegutseme alates", String(site.foundedYear)],
-              ["Veos", "Kindlustatud"],
-            ].map(([k, v]) => (
-              <div key={k} className="bg-ink p-5 sm:p-6">
-                <dt className="label text-steel">{k}</dt>
-                <dd className="display mt-3 text-[clamp(1.2rem,5.2vw,1.4rem)] sm:text-[1.75rem] lg:text-[clamp(1.5rem,2.2vw,2.1rem)]">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
 
       {/* Film band: night recovery, plays only while on screen */}
       <FilmBand
