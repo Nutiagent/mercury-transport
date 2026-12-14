@@ -94,4 +94,4 @@ Seejärel push GitHubi ja kleebi muutunud plokid GHL-i.
 
 - GHL võib lisada oma CSS-i. Kui kuskil on ümber ploki valge serv või vahe, sea sektsiooni, rea ja veeru padding ja margin nulli.
 - Kontrolli telefonis, et film mängib ja menüü avaneb.
-- Privaatsusleht mainib, et andmed lähevad HighLevel CRM-i. HighLevel on USA ettevõte, seega lase omanikul või juristil see üle vaadata. Kui lisad GHL-i vestlusakna või jälgimiskoodi, tuleb privaatsusteksti täiendada.
+- Privaatsuslehel platvormi (HighLevel) omaniku soovil ei nimetata. Andmed salvestuvad siiski HighLevelis (USA), seega lase juristil üle vaadata, kas see tuleb privaatsusteabes avaldada. Kui lisad GHL-i vestlusakna või jälgimiskoodi, tuleb privaatsusteksti täiendada.

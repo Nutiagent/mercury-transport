@@ -91,10 +91,10 @@ function transformBody(html, page) {
     b = b.slice(0, s) + `<div class="mt-10" data-ghl-slot="quote-form">\n${FORM_SLOT}\n</div>` + b.slice(e);
   }
   if (page.name === "privaatsus") {
-    // On GHL the form goes to the HighLevel CRM, not through our own server + e-mail provider
+    // Privacy text for the GHL version (owner asked not to name the platform)
     const before = b;
-    b = b.replace(/Vormi andmed saadetakse meie serverist[^<]*/, "Vormi andmed salvestatakse meie kliendihaldussüsteemi HighLevel, mis majutab ka seda veebilehte. HighLevel töötleb andmeid meie volitatud töötlejana ja võib neid hoida väljaspool Euroopa Liitu (USA-s) Euroopa Komisjoni standardlepingutingimuste alusel. Kirjastiilid laaditakse Google Fontsist ning pildid ja videod sisuedastusvõrgust jsDelivr. Need teenused näevad tehniliselt sinu IP-aadressi.");
-    b = b.replace(/Veebileht ei kasuta reklaami- ega jälgimisküpsiseid\.[^<]*/, "Veebilehe platvorm HighLevel võib kasutada lehe toimimiseks vajalikke küpsiseid. Reklaami- ega jälgimisküpsiseid me ise ei lisa ja külastusstatistikat praegu ei koguta.");
+    b = b.replace(/Vormi andmed saadetakse meie serverist[^<]*/, "Vormi andmeid kasutame ainult sinu päringule vastamiseks. Kirjastiilid laaditakse Google Fontsist ning pildid ja videod sisuedastusvõrkudest. Need teenused näevad tehniliselt sinu IP-aadressi.");
+    b = b.replace(/Veebileht ei kasuta reklaami- ega jälgimisküpsiseid\.[^<]*/, "Veebileht võib kasutada lehe toimimiseks vajalikke küpsiseid. Reklaami- ega jälgimisküpsiseid me ise ei lisa ja külastusstatistikat praegu ei koguta.");
     if (b === before) throw new Error("privacy text not replaced");
   }
   if (/\/_next\//.test(b)) throw new Error(`${page.name}: leftover /_next/ reference`);
