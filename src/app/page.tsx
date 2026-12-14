@@ -45,6 +45,14 @@ export default function HomePage() {
 
       <FleetShowcase />
 
+      {/* Our own Volvo at night (Higgsfield clip made from the owner's photo) */}
+      <FilmBand
+        film="volvo"
+        id="volvo-film-title"
+        title="Kraavis või metsateel?"
+        text="Kraanaga Volvo tõstab auto välja ka sealt, kuhu tavaline puksiir ei ulatu. Ka öösel ja udus."
+      />
+
       <ReachMap />
 
       {/* FAQ */}

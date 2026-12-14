@@ -90,7 +90,7 @@
       var userPaused = false;
       var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
       var w = window.innerWidth;
-      v.src = w < 768 ? v.dataset.srcMobile : w * (window.devicePixelRatio || 1) > 1700 ? v.dataset.srcDesktop : v.dataset.srcTablet;
+      v.src = w < 768 ? v.dataset.srcMobile : w * (window.devicePixelRatio || 1) > 1100 ? v.dataset.srcDesktop : v.dataset.srcTablet;
       var paint = function (on) { if (btn) { btn.innerHTML = on ? PAUSE : PLAY; btn.setAttribute("aria-label", on ? "Peata video" : "Mängi video"); } };
       v.addEventListener("playing", function () { paint(true); });
       v.addEventListener("pause", function () { paint(false); });

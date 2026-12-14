@@ -4,13 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/config/site";
 import { CallButton } from "./CallButton";
 
-const FILM = {
-  desktop: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/8f59316f-ce2e-446f-96b6-307644becb3b.mp4",
-  tablet: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/5ffd172a-5fe3-4af6-91fc-d5fce2a25c25.mp4",
-  mobile: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/7d2f957a-ee53-44dd-98f6-466e728b6846.mp4",
-  poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/78d8b221-8777-484f-901e-7c345a072980.jpg",
-  posterMobile: "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/7a9ddbe5-912b-49e4-bc01-374f71683aff.jpg",
-  alt: "Mercury punane Volvo kraanaga puksiirauto saabub öösel udusel metsateel, tuled põlemas",
+const CDN = "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/";
+
+export const FILMS = {
+  /** The owner's brand film (first version of the site), re-encoded in high quality from the original */
+  brand: {
+    desktop: "/media/hq-film-1080.mp4",
+    tablet: "/media/hq-film-720.mp4",
+    mobile: "/media/hq-film-mobile.mp4",
+    poster: "/media/hq-film-poster.jpg",
+    posterMobile: "/media/hq-film-poster-mobile.jpg",
+    alt: "Puksiirauto saabub öösel vihmas ja tõstab avariilise auto platvormile",
+  },
+  /** Higgsfield clip of our own red Volvo with the crane, at night in the fog */
+  volvo: {
+    desktop: `${CDN}8f59316f-ce2e-446f-96b6-307644becb3b.mp4`,
+    tablet: `${CDN}5ffd172a-5fe3-4af6-91fc-d5fce2a25c25.mp4`,
+    mobile: `${CDN}7d2f957a-ee53-44dd-98f6-466e728b6846.mp4`,
+    poster: `${CDN}78d8b221-8777-484f-901e-7c345a072980.jpg`,
+    posterMobile: `${CDN}7a9ddbe5-912b-49e4-bc01-374f71683aff.jpg`,
+    alt: "Mercury punane Volvo kraanaga puksiirauto saabub öösel udusel metsateel, tuled põlemas",
+  },
 };
 
 /**
@@ -20,10 +34,15 @@ const FILM = {
 export function FilmBand({
   title = "Öösel, vihmas ja lumes.",
   text = "Teed ei vali, millal auto seisma jääb. Meie tuleme kohale siis, kui vaja.",
+  film = "brand",
+  id = "filmband-title",
 }: {
   title?: string;
   text?: string;
+  film?: keyof typeof FILMS;
+  id?: string;
 }) {
+  const FILM = FILMS[film];
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -32,7 +51,7 @@ export function FilmBand({
     const v = ref.current;
     if (!v) return;
     const w = window.innerWidth;
-    v.src = w < 768 ? FILM.mobile : w * (window.devicePixelRatio || 1) > 1700 ? FILM.desktop : FILM.tablet;
+    v.src = w < 768 ? FILM.mobile : w * (window.devicePixelRatio || 1) > 1100 ? FILM.desktop : FILM.tablet;
     const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || nav.connection?.saveData) {
       userPaused.current = true;
@@ -44,7 +63,7 @@ export function FilmBand({
     }, { threshold: 0.25 });
     io.observe(v);
     return () => io.disconnect();
-  }, []);
+  }, [FILM]);
 
   const toggle = () => {
     const v = ref.current;
@@ -59,7 +78,7 @@ export function FilmBand({
   };
 
   return (
-    <section data-filmband aria-labelledby="filmband-title" className="relative isolate overflow-hidden bg-ink">
+    <section data-filmband aria-labelledby={id} className="relative isolate overflow-hidden bg-ink">
       <div className="relative h-[82svh] min-h-[520px] md:h-[min(90svh,56.25vw)]">
         <picture className="absolute inset-0 -z-20">
           <source media="(max-width: 767px)" srcSet={FILM.posterMobile} />
@@ -83,7 +102,7 @@ export function FilmBand({
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/20 to-ink/60" />
 
         <div className="wrap flex h-full flex-col justify-end pb-12 md:pb-20">
-          <h2 id="filmband-title" className="display max-w-[14ch] text-[clamp(2.6rem,7vw,6.4rem)] [text-shadow:0_2px_40px_rgb(0_0_0/0.4)]">
+          <h2 id={id} className="display max-w-[14ch] text-[clamp(2.6rem,7vw,6.4rem)] [text-shadow:0_2px_40px_rgb(0_0_0/0.4)]">
             {title}
           </h2>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">

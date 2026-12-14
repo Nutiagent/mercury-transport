@@ -11,8 +11,8 @@ const OFFLINE = !!process.env.OFFLINE_CDN;
 const stub = (p) => OFFLINE && p.route(/cloudfront\.net/, (r) => {
   const u = r.request().url();
   // redirect to the local server, which answers range requests, so the scroll-scrubbed film can seek
-  if (u.endsWith(".mp4")) return r.fulfill({ status: 302, headers: { location: base + "/media/film-720.mp4", "access-control-allow-origin": "*" } });
-  if (u.endsWith(".jpg")) return r.fulfill({ path: "public/media/film-poster.jpg", contentType: "image/jpeg" });
+  if (u.endsWith(".mp4")) return r.fulfill({ status: 302, headers: { location: base + "/media/hq-film-720.mp4", "access-control-allow-origin": "*" } });
+  if (u.endsWith(".jpg")) return r.fulfill({ path: "public/media/hq-film-poster.jpg", contentType: "image/jpeg" });
   return r.abort();
 });
 const watch = (p) => { stub(p); p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => m.type() === "error" && !(OFFLINE && /Failed to fetch|ERR_FAILED/.test(m.text())) && errors.push(m.text())); };
@@ -45,11 +45,12 @@ for (const w of [390, 768, 1440]) {
   check("hero: scroll sets --p", await p.evaluate(() => parseFloat(document.querySelector("[data-hero]").style.getPropertyValue("--p")) > 0));
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200);
   // film band
-  await p.locator("[data-filmband]").scrollIntoViewIfNeeded();
+  await p.locator("[data-filmband]").first().scrollIntoViewIfNeeded();
   await p.waitForFunction(() => { const v = document.querySelector("[data-filmband-video]"); return v && !v.paused && v.currentTime > 0.3; }, null, { timeout: 30000 }).catch(() => {});
   check("film band plays when on screen", await p.evaluate(() => !document.querySelector("[data-filmband-video]").paused));
-  await p.locator("[data-filmband-toggle]").click();
+  await p.locator("[data-filmband-toggle]").first().click();
   check("film band pause button", await p.evaluate(() => document.querySelector("[data-filmband-video]").paused));
+  check("home has brand film + Volvo film", await p.evaluate(() => { const v = [...document.querySelectorAll("[data-filmband-video]")]; return v.length === 2 && v[0].dataset.srcDesktop.includes("film-1080") && v[1].dataset.srcDesktop.includes("8f59316f"); }));
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
   // reach map
   await p.locator("[data-reach]").scrollIntoViewIfNeeded(); await p.waitForTimeout(3200);
