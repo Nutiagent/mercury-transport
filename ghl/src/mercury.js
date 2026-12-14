@@ -58,6 +58,8 @@
 
   /* ---------- Home hero: truck on stage, scroll + pointer parallax via CSS variables ---------- */
   function hero() {
+    var fh = document.querySelector("[data-film-hero]");
+    if (fh && window.MercuryClock) window.MercuryClock(fh);
     var el = document.querySelector("[data-hero]");
     if (el && window.MercuryClock) window.MercuryClock(el);
     if (!el || reduced) return;

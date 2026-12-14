@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/config/site";
 import { CallButton } from "./CallButton";
+import { Arrow, LinkButton } from "./Button";
+import { initHeroClock } from "@/lib/heroClock";
 
 const CDN = "https://d2ol7oe51mr4n9.cloudfront.net/user_3L8xmOQBdzRxWsRqOEqpgzXu4vs/";
 
@@ -36,13 +38,18 @@ export function FilmBand({
   text = "Teed ei vali, millal auto seisma jääb. Meie tuleme kohale siis, kui vaja.",
   film = "brand",
   id = "filmband-title",
+  hero = false,
 }: {
+  /** hero: first section of the home page (h1, full screen, live Tallinn clock) */
+  hero?: boolean;
   title?: string;
   text?: string;
   film?: keyof typeof FILMS;
   id?: string;
 }) {
   const FILM = FILMS[film];
+  const rootRef = useRef<HTMLElement>(null);
+  useEffect(() => (hero && rootRef.current ? initHeroClock(rootRef.current) : undefined), [hero]);
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -77,12 +84,39 @@ export function FilmBand({
     }
   };
 
+  const pause = (
+    <button
+      type="button"
+      data-filmband-toggle
+      onClick={toggle}
+      aria-label={playing ? "Peata video" : "Mängi video"}
+      className="inline-flex size-14 flex-none items-center justify-center rounded-full border border-bone/30 bg-ink/30 text-bone backdrop-blur transition-colors hover:border-bone/70"
+    >
+      <svg aria-hidden viewBox="0 0 12 12" className="size-3.5" fill="currentColor">
+        {playing ? (
+          <>
+            <rect x="2" y="1" width="3" height="10" />
+            <rect x="7" y="1" width="3" height="10" />
+          </>
+        ) : (
+          <path d="M3 1l8 5-8 5z" />
+        )}
+      </svg>
+    </button>
+  );
+
   return (
-    <section data-filmband aria-labelledby={id} className="relative isolate overflow-hidden bg-ink">
-      <div className="relative h-[82svh] min-h-[520px] md:h-[min(90svh,56.25vw)]">
+    <section
+      ref={rootRef}
+      data-filmband
+      data-film-hero={hero ? "" : undefined}
+      aria-labelledby={id}
+      className="relative isolate overflow-hidden bg-ink"
+    >
+      <div className={hero ? "relative h-[100svh] min-h-[620px]" : "relative h-[82svh] min-h-[520px] md:h-[min(90svh,56.25vw)]"}>
         <picture className="absolute inset-0 -z-20">
           <source media="(max-width: 767px)" srcSet={FILM.posterMobile} />
-          <img src={FILM.poster} alt="" loading="lazy" className="size-full object-cover" />
+          <img src={FILM.poster} alt="" loading={hero ? "eager" : "lazy"} fetchPriority={hero ? "high" : undefined} className="size-full object-cover" />
         </picture>
         <video
           ref={ref}
@@ -99,37 +133,44 @@ export function FilmBand({
           onPause={() => setPlaying(false)}
           className="absolute inset-0 -z-10 size-full object-cover"
         />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/20 to-ink/60" />
+        <div aria-hidden className={`absolute inset-0 -z-10 bg-gradient-to-t from-ink ${hero ? "via-ink/35 to-ink/55" : "via-ink/20 to-ink/60"}`} />
 
-        <div className="wrap flex h-full flex-col justify-end pb-12 md:pb-20">
-          <h2 id={id} className="display max-w-[14ch] text-[clamp(2.6rem,7vw,6.4rem)] [text-shadow:0_2px_40px_rgb(0_0_0/0.4)]">
-            {title}
-          </h2>
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-            <p className="max-w-md text-lg leading-relaxed text-bone/85 text-pretty">{text}</p>
-            <div className="flex items-center gap-3">
-              <CallButton size="lg" label={`Helista ${site.phone.display}`} />
-              <button
-                type="button"
-                data-filmband-toggle
-                onClick={toggle}
-                aria-label={playing ? "Peata video" : "Mängi video"}
-                className="inline-flex size-14 items-center justify-center rounded-full border border-bone/30 bg-ink/30 text-bone backdrop-blur transition-colors hover:border-bone/70"
-              >
-                <svg aria-hidden viewBox="0 0 12 12" className="size-3.5" fill="currentColor">
-                  {playing ? (
-                    <>
-                      <rect x="2" y="1" width="3" height="10" />
-                      <rect x="7" y="1" width="3" height="10" />
-                    </>
-                  ) : (
-                    <path d="M3 1l8 5-8 5z" />
-                  )}
-                </svg>
-              </button>
+        {hero ? (
+          <div className="wrap flex h-full flex-col justify-end pb-10 pt-[var(--header-h)] md:pb-14">
+            <p className="flex items-center gap-3 text-sm font-semibold text-bone/85">
+              <span className="beacon size-2 rounded-full bg-amber" aria-hidden />
+              Ööpäev läbi, ka pühadel
+            </p>
+            <h1 id={id} className="display mt-5 max-w-[15ch] text-[clamp(2.7rem,10vw,3.6rem)] [text-shadow:0_2px_40px_rgb(0_0_0/0.45)] sm:text-[clamp(3.4rem,8vw,4.8rem)] lg:text-[clamp(4.2rem,6.4vw,6.8rem)]">
+              {title}
+            </h1>
+            <p className="mt-5 max-w-[34rem] text-[1.05rem] leading-relaxed text-bone/85 text-pretty lg:text-lg">{text}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <CallButton size="lg" className="w-full xs:w-auto" label={`Helista ${site.phone.display}`} />
+              <LinkButton href="/kontakt#paring" variant="secondary" size="lg" className="w-full xs:w-auto">
+                Küsi hinda <Arrow />
+              </LinkButton>
+              <span className="hidden sm:inline-flex">{pause}</span>
+            </div>
+            <p className="mt-8 flex items-center gap-2.5 text-sm text-bone/70">
+              <span className="hero-live-dot" aria-hidden />
+              <span data-clock>Tallinn ja kogu Eesti.</span>
+            </p>
+          </div>
+        ) : (
+          <div className="wrap flex h-full flex-col justify-end pb-12 md:pb-20">
+            <h2 id={id} className="display max-w-[14ch] text-[clamp(2.6rem,7vw,6.4rem)] [text-shadow:0_2px_40px_rgb(0_0_0/0.4)]">
+              {title}
+            </h2>
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+              <p className="max-w-md text-lg leading-relaxed text-bone/85 text-pretty">{text}</p>
+              <div className="flex items-center gap-3">
+                <CallButton size="lg" label={`Helista ${site.phone.display}`} />
+                {pause}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

@@ -1,4 +1,3 @@
-import { HomeHero } from "@/components/HomeHero";
 import { PhotoChapters } from "@/components/PhotoChapters";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
@@ -15,13 +14,14 @@ import { faqJsonLd } from "@/lib/structured-data";
 export default function HomePage() {
   return (
     <>
-      <HomeHero />
-
-      {/* Film band: night recovery, plays only while on screen */}
+      {/* Hero: the brand film, plays at once (first version of the site) */}
       <FilmBand
-        title="Jäid öösel teele seisma?"
-        text="Helista otse. Ütle, kus oled ja mis juhtus. Ülejäänu lahendame meie, ka vihmas ja lumes."
+        hero
+        id="hero-title"
+        title="Puksiirabi ja veod üle Eesti"
+        text="Auto jäi seisma, ostsid uue sõiduki või on vaja minikopp objektile viia? Meil on kraanaga puksiirauto, platvormautod ja haagised. Helista ja ütle, kus oled."
       />
+
 
       {/* Process in four steps, with our own photos */}
       <section aria-labelledby="process-title" className="relative border-y border-line bg-carbon py-24 md:py-32">

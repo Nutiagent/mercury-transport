@@ -38,19 +38,17 @@ for (const w of [390, 768, 1440]) {
   await p.goto(base + "/", { waitUntil: "networkidle" });
   await p.waitForTimeout(2800);
   await p.waitForTimeout(2800);
-  check("hero: truck photo loaded", await p.evaluate(() => { const i = document.querySelector("[data-hero] img"); return i.complete && i.naturalWidth > 0; }));
-  check("hero: truck has driven in", await p.evaluate(() => { const r = document.querySelector(".hero-truck").getBoundingClientRect(); return r.right <= innerWidth + 2 && r.left > innerWidth * 0.3; }));
-  check("hero: live Tallinn clock", await p.evaluate(() => document.querySelector("[data-hero]").classList.contains("is-live") && /Tallinnas on kell \d\d:\d\d/.test(document.querySelector("[data-clock]").textContent)));
-  await p.evaluate(() => scrollTo(0, 300)); await p.waitForTimeout(300);
-  check("hero: scroll sets --p", await p.evaluate(() => parseFloat(document.querySelector("[data-hero]").style.getPropertyValue("--p")) > 0));
-  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200);
+  check("hero: brand film first, with h1 and call", await p.evaluate(() => { const h = document.querySelector("main [data-filmband], [data-filmband]"); return h.hasAttribute("data-film-hero") && !!h.querySelector("h1") && !!h.querySelector("a[href^='tel:']") && h.querySelector("video").dataset.srcDesktop.includes("hq-film-1080"); }));
+  await p.waitForFunction(() => { const v = document.querySelector("[data-film-hero] video"); return v && !v.paused && v.currentTime > 0.3; }, null, { timeout: 30000 }).catch(() => {});
+  check("hero: film plays at once", await p.evaluate(() => !document.querySelector("[data-film-hero] video").paused));
+  check("hero: live Tallinn clock", await p.evaluate(() => document.querySelector("[data-film-hero]").classList.contains("is-live") && /Tallinnas on kell \d\d:\d\d/.test(document.querySelector("[data-clock]").textContent)));
   // film band
   await p.locator("[data-filmband]").first().scrollIntoViewIfNeeded();
   await p.waitForFunction(() => { const v = document.querySelector("[data-filmband-video]"); return v && !v.paused && v.currentTime > 0.3; }, null, { timeout: 30000 }).catch(() => {});
   check("film band plays when on screen", await p.evaluate(() => !document.querySelector("[data-filmband-video]").paused));
   await p.locator("[data-filmband-toggle]").first().click();
   check("film band pause button", await p.evaluate(() => document.querySelector("[data-filmband-video]").paused));
-  check("home has brand film + Volvo film", await p.evaluate(() => { const v = [...document.querySelectorAll("[data-filmband-video]")]; return v.length === 2 && v[0].dataset.srcDesktop.includes("film-1080") && v[1].dataset.srcDesktop.includes("8f59316f"); }));
+  check("home has brand film (top) + Volvo film (below)", await p.evaluate(() => { const v = [...document.querySelectorAll("[data-filmband-video]")]; return v.length === 2 && v[0].dataset.srcDesktop.includes("film-1080") && v[1].dataset.srcDesktop.includes("8f59316f"); }));
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
   // reach map
   await p.locator("[data-reach]").scrollIntoViewIfNeeded(); await p.waitForTimeout(3200);
@@ -99,7 +97,6 @@ for (const w of [390, 768, 1440]) {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const p = await ctx.newPage(); watch(p);
   await p.goto(base + "/", { waitUntil: "networkidle" }); await p.waitForTimeout(2000);
-  check("reduced motion: no scroll parallax", await p.evaluate(() => !document.querySelector("[data-hero]").style.getPropertyValue("--p")));
   check("reduced motion: film does not autoplay", await p.evaluate(() => [...document.querySelectorAll("video")].every((v) => v.paused)));
   await ctx.close();
 }

@@ -277,7 +277,8 @@ body {
   background: #3ddc84; box-shadow: 0 0 0 0 rgb(61 220 132 / .6);
   animation: live-dot 2s ease-out infinite;
 }
-.hero:not(.is-live) .hero-live-dot { display: none; }
+.hero:not(.is-live) .hero-live-dot,
+[data-film-hero]:not(.is-live) .hero-live-dot { display: none; }
 @keyframes live-dot { to { box-shadow: 0 0 0 .5rem rgb(61 220 132 / 0); } }
 @media (prefers-reduced-motion: reduce) { .hero-live-dot { animation: none; } }
 @keyframes drive-in {
