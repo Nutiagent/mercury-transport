@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { analytics, site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Privaatsusteave",
+  title: "Privaatsus",
   description: "Kuidas Mercury Transport kasutab veebilehe päringuvormi kaudu saadetud isikuandmeid.",
   alternates: { canonical: "/privaatsus" },
 };
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
     <>
       <PageHeader
         label="Privaatsus"
-        title="Privaatsusteave"
+        title="Privaatsus"
         lead="Selgitame lihtsalt, milliseid andmeid päringuvorm kogub, miks ja kuidas neid kasutame."
         crumbs={[{ href: "/privaatsus", label: "Privaatsus" }]}
       />
