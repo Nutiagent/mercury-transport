@@ -21,10 +21,12 @@ for (const p of pages) {
   let html = fs.readFileSync(path.join(dist, "preview", `${p.page}.html`), "utf8");
   const base = FLAT ? "" : BASE;
   const pageUrl = (u) => (FLAT ? (u === "/" ? "index.html" : `${u.slice(1)}.html`) : `${BASE}${u === "/" ? "" : u.slice(1) + "/"}`);
+  // Drop the hostile GHL test CSS that build-ghl puts in its local preview (it turns links blue on purpose)
+  html = html.replace(/<style>\.w-full\{width:100%\}[^<]*<\/style>/, "");
   html = html.replace(/(href|src)="\/(mercury\.(css|js))"/g, `$1="${base}$2"`);
   html = html.replace(/(["\s,])\/media\//g, `$1${base}media/`);
   html = html.replace(/href="(\/[^"#?]*)([?#][^"]*)?"/g, (m, u, rest = "") => (paths.has(u) ? `href="${pageUrl(u)}${rest}"` : m));
-  html = html.replace("<head>", `<head><meta name="robots" content="noindex"><link rel="icon" href="${base}icon.svg">`);
+  html = html.replace("<head>", `<head><meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no"><link rel="icon" href="${base}icon.svg">`);
   if (FLAT) {
     fs.writeFileSync(path.join(out, p.path === "/" ? "index.html" : `${p.path.slice(1)}.html`), html);
     continue;
