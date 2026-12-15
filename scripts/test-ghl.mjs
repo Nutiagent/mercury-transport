@@ -38,6 +38,11 @@ for (const w of [390, 768, 1440]) {
   await p.goto(base + "/", { waitUntil: "networkidle" });
   await p.waitForTimeout(2800);
   await p.waitForTimeout(2800);
+  check("GHL frame: page fills the full window width", await p.evaluate(() => { const r = document.getElementById("mercury-root").getBoundingClientRect(); return r.left === 0 && Math.abs(r.width - document.documentElement.clientWidth) < 1; }));
+  check("GHL frame: hero buttons are not stretched", await p.evaluate(() => [...document.querySelectorAll("[data-film-hero] .flex-wrap > a")].every((a) => a.getBoundingClientRect().width < 500)));
+  await p.evaluate(() => window.scrollTo(0, 1200)); await p.waitForTimeout(300);
+  check("GHL frame: header stays at the top of the window", await p.evaluate(() => Math.abs(document.querySelector("header").getBoundingClientRect().top) < 1));
+  await p.evaluate(() => window.scrollTo(0, 0));
   check("hero: brand film first, with h1 and call", await p.evaluate(() => { const h = document.querySelector("main [data-filmband], [data-filmband]"); return h.hasAttribute("data-film-hero") && !!h.querySelector("h1") && !!h.querySelector("a[href^='tel:']") && h.querySelector("video").dataset.srcDesktop.includes("hq-film-1080"); }));
   await p.waitForFunction(() => { const v = document.querySelector("[data-film-hero] video"); return v && !v.paused && v.currentTime > 0.3; }, null, { timeout: 30000 }).catch(() => {});
   check("hero: film plays at once", await p.evaluate(() => !document.querySelector("[data-film-hero] video").paused));

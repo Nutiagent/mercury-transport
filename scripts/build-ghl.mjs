@@ -26,6 +26,11 @@ const pages = [
   { file: "kontakt.html", route: "/kontakt", ghl: "/kontakt", name: "kontakt" },
   { file: "privaatsus.html", route: "/privaatsus", ghl: "/privaatsus", name: "privaatsus" },
 ];
+// The preview wraps each block like a GHL page does (padded, centered, transformed section + GHL's own unlayered
+// CSS), so the tests catch GHL layout clashes locally.
+const GHL_SIM_CSS = `<style>.w-full{width:100%}.flex{display:flex}a{color:#188bf6}</style>`;
+const ghlSim = (body) =>
+  `<div class="hl_page-creator--section"><div class="c-section c-wrapper" style="padding:60px 0;transform:translateZ(0)"><div class="inner" style="max-width:1170px;margin:0 auto;padding:0 75px"><div class="c-row"><div class="c-column"><div class="c-custom-code">${body}</div></div></div></div></div></div>`;
 const routeMap = new Map(pages.map((p) => [p.route, p.ghl]));
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,6 +119,31 @@ const index = fs.readFileSync(path.join(app, "index.html"), "utf8");
 const cssFiles = [...index.matchAll(/<link rel="stylesheet" href="(\/_next\/[^"]+\.css)"/g)].map((m) => m[1]);
 let css = cssFiles.map((f) => fs.readFileSync(path.join(root, ".next", f.replace("/_next/", "")), "utf8")).join("\n");
 css = css.replace(/@font-face\s*{[^}]*}/g, "");
+// GHL loads its own, unlayered CSS. Tailwind puts utilities in @layer, and any unlayered rule beats a layered one,
+// so GHL styles were overriding ours (stretched buttons). Unwrap the layers and scope the utilities and the site's own
+// rules under #mercury-root: every scoped rule gains the same ID weight, so their order among themselves is unchanged.
+{
+  const postcss = (await import("postcss")).default;
+  const tree = postcss.parse(css);
+  const GLOBAL = /^(:root|html|body|\*|::selection|::backdrop|#mercury-root|\.hl_)/;
+  const prefix = (r) => {
+    if (r.parent && r.parent.type === "rule") return; // nested rules (&:hover) inherit the parent's scope
+    if (r.parent && r.parent.type === "atrule" && /keyframes$/.test(r.parent.name)) return;
+    r.selectors = r.selectors.map((sel) => (GLOBAL.test(sel.trim()) ? sel : `#mercury-root ${sel.trim()}`));
+  };
+  const scope = (node) => (node.type === "rule" ? prefix(node) : node.walkRules(prefix));
+  // Only the top-level nodes after the layers are the site's own rules; base/theme stay global.
+  for (const n of [...tree.nodes]) {
+    if (n.type === "atrule" && n.name === "layer") {
+      if (!n.nodes) { n.remove(); continue; }
+      if (n.params === "utilities" || n.params === "components") scope(n);
+      n.replaceWith(n.nodes);
+    } else if (n.type === "rule" || (n.type === "atrule" && (n.name === "media" || n.name === "supports"))) {
+      scope(n);
+    }
+  }
+  css = tree.toString();
+}
 css += `
 /* GHL wrapper reset: let the page own the full width */
 #mercury-root{display:block;width:100%;background:var(--color-ink);color:var(--color-bone)}
@@ -157,7 +187,7 @@ for (const p of pages) {
   const local = body.split(MEDIA_BASE).join("/media/");
   fs.writeFileSync(
     path.join(out, "preview", `${p.name}.html`),
-    `<!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${m.title}</title>${FONTS}<link rel="stylesheet" href="/mercury.css"><script defer src="/mercury.js"></script></head><body>${local}</body></html>`,
+    `<!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${m.title}</title>${FONTS}<link rel="stylesheet" href="/mercury.css"><script defer src="/mercury.js"></script>${GHL_SIM_CSS}</head><body style="margin:0">${ghlSim(local)}</body></html>`,
   );
 }
 fs.writeFileSync(path.join(out, "pages.json"), JSON.stringify(report, null, 2));

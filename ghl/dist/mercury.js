@@ -819,7 +819,18 @@ function initTilt(scope = document) {
     window.addEventListener("hashchange", open);
   }
 
-  function init() { serviceHash(); header(); hero(); orbit(); filmband(); chapters(); tabs(); fleet(); reach(); truck3d(); if (window.MercuryTilt) window.MercuryTilt(); }
+  // GHL puts each Custom Code block inside sections, rows and columns with their own padding, max-width and
+  // sometimes a transform (which would pin our fixed header to the section instead of the window). Clear them.
+  function ghlFrame() {
+    var root = document.getElementById("mercury-root");
+    if (!root) return;
+    var props = { padding: "0", margin: "0", "max-width": "none", width: "100%", transform: "none", filter: "none", perspective: "none", contain: "none", "backdrop-filter": "none", "will-change": "auto" };
+    for (var el = root.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      for (var k in props) el.style.setProperty(k, props[k], "important");
+    }
+  }
+
+  function init() { ghlFrame(); serviceHash(); header(); hero(); orbit(); filmband(); chapters(); tabs(); fleet(); reach(); truck3d(); if (window.MercuryTilt) window.MercuryTilt(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
