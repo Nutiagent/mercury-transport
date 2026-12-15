@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow, LinkButton } from "@/components/Button";
 import { CallButton } from "@/components/CallButton";
-import { services } from "@/content/services";
+import { services, serviceHref } from "@/content/services";
 
 export const metadata: Metadata = { title: "Lehte ei leitud", robots: { index: false } };
 
@@ -30,7 +30,7 @@ export default function NotFound() {
           <ul className="mt-4 border-t border-line">
             {services.map((s) => (
               <li key={s.slug} className="border-b border-line">
-                <Link href={`/teenused/${s.slug}`} className="group/btn flex min-h-14 items-center justify-between gap-4 hover:text-signal">
+                <Link href={serviceHref(s.slug)} className="group/btn flex min-h-14 items-center justify-between gap-4 hover:text-signal">
                   {s.title} <Arrow />
                 </Link>
               </li>

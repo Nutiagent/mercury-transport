@@ -17,6 +17,9 @@ export type QuoteFieldConfig = {
 
 export type Faq = { q: string; a: string };
 
+/** Services have no pages of their own: each opens in place on /teenused */
+export const serviceHref = (slug: ServiceSlug) => `/teenused#${slug}`;
+
 export type Service = {
   slug: ServiceSlug;
   code: string;

@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- plain <img> keeps the markup portable to the static GHL export */
+import { serviceHref } from "@/content/services";
 import Link from "next/link";
 import { useState } from "react";
 import { fleet, fleetTotal, photos } from "@/content/fleet";
@@ -131,7 +132,7 @@ export function FleetShowcase({ id = "autopark" }: { id?: string }) {
                 ))}
               </ul>
               <Link
-                href={`/teenused/${v.service.slug}`}
+                href={serviceHref(v.service.slug)}
                 className="group mt-8 inline-flex min-h-12 items-center gap-2 self-start font-semibold text-bone underline decoration-line underline-offset-8 hover:decoration-signal lg:mt-auto lg:pt-8"
               >
                 {v.service.label} <Arrow />

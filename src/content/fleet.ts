@@ -1,3 +1,4 @@
+import type { ServiceSlug } from "./services";
 /**
  * Mercury Transporti autopark, from the owner's photos (1 Dec 2026).
  * Models and counts are read from the photos (the line-up shot shows 6 trucks + 3 SUVs with trailers).
@@ -31,7 +32,7 @@ export type Vehicle = {
   count: number;
   text: string;
   fits: string[];
-  service: { slug: string; label: string };
+  service: { slug: ServiceSlug; label: string };
   photo: Photo;
   /** Hotspot positions on the line-up photo, in % of its width/height. */
   pins: { x: number; y: number }[];

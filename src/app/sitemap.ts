@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: p === "" ? 1 : p === "/privaatsus" ? 0.2 : 0.8,
     })),
     ...services.map((s) => ({
-      url: `${site.url}/teenused/${s.slug}`,
+      url: `${site.url}/teenused#${s.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,

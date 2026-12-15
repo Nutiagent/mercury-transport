@@ -38,7 +38,7 @@ export function serviceJsonLd(s: Service) {
     "@type": "Service",
     name: s.title,
     description: s.metaDescription,
-    url: `${site.url}/teenused/${s.slug}`,
+    url: `${site.url}/teenused#${s.slug}`,
     areaServed: { "@type": "Country", name: "Eesti" },
     provider: { "@id": `${site.url}/#organization` },
   };

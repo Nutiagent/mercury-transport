@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { nav, site } from "@/config/site";
-import { services } from "@/content/services";
+import { services, serviceHref } from "@/content/services";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -46,7 +46,7 @@ export function Footer() {
             <ul className="mt-4 space-y-1">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/teenused/${s.slug}`} className="inline-flex min-h-10 items-center text-bone-dim hover:text-bone">
+                  <Link href={serviceHref(s.slug)} className="inline-flex min-h-10 items-center text-bone-dim hover:text-bone">
                     {s.shortTitle}
                   </Link>
                 </li>

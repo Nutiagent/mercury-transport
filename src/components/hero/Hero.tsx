@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { heroState, sceneConfig } from "@/config/scene";
 import { site } from "@/config/site";
-import { services } from "@/content/services";
+import { services, serviceHref } from "@/content/services";
 import { Arrow, LinkButton } from "../Button";
 import { CallButton } from "../CallButton";
 import type { SceneProfile } from "../three/Scene";
@@ -222,7 +222,7 @@ export function Hero() {
                   {services.map((s) => (
                     <li key={s.slug} data-stagger className="border-b border-line">
                       <Link
-                        href={`/teenused/${s.slug}`}
+                        href={serviceHref(s.slug)}
                         className="group flex min-h-14 items-center gap-5 py-3 transition-colors hover:text-signal"
                       >
                         <span className="label text-steel">{s.code}</span>

@@ -33,10 +33,6 @@ Lehe menüü ja jalus on juba ploki sees, nii et GHL-i oma päist ja jalust ei o
 | --- | --- | --- | --- |
 | `/` (avaleht) | `pages/avaleht.html` | Mercury Transport — puksiirabi ja veod üle Eesti | Mercury Transport pakub ööpäevaringset puksiirabi, sõidukite ja ehitustehnika vedu ning muid haagisvedusid üle kogu Eesti. Helista +372 5685 5138. |
 | `/teenused` | `pages/teenused.html` | Teenused \| Mercury Transport | Puksiirabi 24/7, sõidukite transport, ehitustehnika vedu ja muud haagisveod üle Eesti. Vaata teenuseid ja küsi pakkumist. |
-| `/puksiirabi` | `pages/puksiirabi.html` | Puksiirabi ja autoabi \| Mercury Transport | Ööpäevaringne puksiirabi ja autoabi Tallinnas ja üle Eesti. Avariijärgne äravedu ja rikkis sõidukite vedu. Helista +372 5685 5138. |
-| `/soidukite-vedu` | `pages/soidukite-vedu.html` | Sõidukite transport \| Mercury Transport | Sõidukite transport platvormil üle Eesti: ostetud autod, hooldusesse veod ja sõidukid ilma ülevaatuseta. Küsi pakkumist. |
-| `/ehitustehnika-vedu` | `pages/ehitustehnika-vedu.html` | Ehitustehnika vedu \| Mercury Transport | Ehitustehnika vedu: minikopad, laadurid ja muu kompaktne eritehnika objektile ja objektilt üle Eesti. Küsi pakkumist. |
-| `/haagisveod` | `pages/haagisveod.html` | Muud haagisveod \| Mercury Transport | Haagisveod üle Eesti: seadmed, materjalid, haagised ja muud mahukad veosed avatud platvormil. Küsi pakkumist. |
 | `/ettevottest` | `pages/ettevottest.html` | Ettevõttest \| Mercury Transport | Mercury Transport (MERCURY TRANSPORTATIONS OÜ) on 2016. aastal Tallinnas asutatud puksiirabi- ja veoettevõte, mis teeb vedusid üle kogu Eesti. |
 | `/kontakt` | `pages/kontakt.html` | Kontakt ja hinnapäring \| Mercury Transport | Küsi pakkumist puksiirabile, sõidukite või ehitustehnika veole. Kiire abi korral helista ööpäevaringselt +372 5685 5138. |
 | `/privaatsus` | `pages/privaatsus.html` | Privaatsusteave \| Mercury Transport | Kuidas Mercury Transport kasutab veebilehe päringuvormi kaudu saadetud isikuandmeid. |
@@ -56,7 +52,7 @@ Lehtede omavahelised lingid eeldavad just neid teid. Kui mõnda teed muudad, tul
    - Soovitud kuupäev
    - Nõusolek privaatsusteabega (link `/privaatsus`)
 2. Kujundus: tume taust `#09090a`, tekst `#f2ede4`, nupp `#ff5b1a` musta tekstiga, nurgad 0 px.
-3. Teenuste lehtedel on nupud kujul `/kontakt?teenus=puksiirabi#paring`. Kui annad teenuse väljale **Query Key** väärtuseks `teenus`, täidab GHL selle välja URL-ist ise.
+3. Teenuste lehel on iga teenuse all nupud kujul `/kontakt?teenus=puksiirabi#paring`. Kui annad teenuse väljale **Query Key** väärtuseks `teenus`, täidab GHL selle välja URL-ist ise.
 4. Vali **Integrate → Embed** ja kopeeri kood.
 5. Ava `/kontakt` lehe Custom Code plokk. Asenda kõik ridade `<!-- GHL_FORM_START …` ja `<!-- GHL_FORM_END -->` vahel embed-koodiga. Kuni vormi pole, näeb külastaja seal helistamise ja e-kirja nuppe.
 6. Seadista **Automation → Workflows** nii, et iga uue päringu kohta tuleb teavitus e-posti või SMS-iga.

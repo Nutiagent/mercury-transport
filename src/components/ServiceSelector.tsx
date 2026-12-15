@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
-import { services } from "@/content/services";
+import { services, serviceHref } from "@/content/services";
 import { Arrow, LinkButton } from "./Button";
 import { servicePhoto } from "@/content/fleet";
 
@@ -106,7 +106,7 @@ export function ServiceSelector() {
                   Küsi pakkumist <Arrow />
                 </LinkButton>
                 <Link
-                  href={`/teenused/${s.slug}`}
+                  href={serviceHref(s.slug)}
                   className="group/btn inline-flex min-h-12 items-center gap-2 px-2 font-semibold text-bone underline decoration-line underline-offset-8 hover:decoration-signal"
                 >
                   Loe lähemalt <span className="sr-only">: {s.title}</span>

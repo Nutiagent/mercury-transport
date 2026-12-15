@@ -22,10 +22,6 @@ if (!process.env.SITE_URL) console.warn("! SITE_URL not set: JSON-LD uses the pl
 const pages = [
   { file: "index.html", route: "/", ghl: "/", name: "avaleht" },
   { file: "teenused.html", route: "/teenused", ghl: "/teenused", name: "teenused" },
-  { file: "teenused/puksiirabi.html", route: "/teenused/puksiirabi", ghl: "/puksiirabi", name: "puksiirabi" },
-  { file: "teenused/soidukite-vedu.html", route: "/teenused/soidukite-vedu", ghl: "/soidukite-vedu", name: "soidukite-vedu" },
-  { file: "teenused/ehitustehnika-vedu.html", route: "/teenused/ehitustehnika-vedu", ghl: "/ehitustehnika-vedu", name: "ehitustehnika-vedu" },
-  { file: "teenused/haagisveod.html", route: "/teenused/haagisveod", ghl: "/haagisveod", name: "haagisveod" },
   { file: "ettevottest.html", route: "/ettevottest", ghl: "/ettevottest", name: "ettevottest" },
   { file: "kontakt.html", route: "/kontakt", ghl: "/kontakt", name: "kontakt" },
   { file: "privaatsus.html", route: "/privaatsus", ghl: "/privaatsus", name: "privaatsus" },

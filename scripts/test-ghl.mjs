@@ -20,7 +20,7 @@ const watch = (p) => { stub(p); p.on("pageerror", (e) => errors.push(e.message))
 // Every page at three widths: renders, no overflow
 for (const w of [390, 768, 1440]) {
   const ctx = await b.newContext({ viewport: { width: w, height: w < 500 ? 844 : 900 } });
-  for (const r of ["/", "/teenused", "/puksiirabi", "/soidukite-vedu", "/ehitustehnika-vedu", "/haagisveod", "/ettevottest", "/kontakt", "/privaatsus"]) {
+  for (const r of ["/", "/teenused", "/ettevottest", "/kontakt", "/privaatsus"]) {
     const p = await ctx.newPage(); watch(p);
     const res = await p.goto(base + r, { waitUntil: "networkidle" });
     const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -90,6 +90,14 @@ for (const w of [390, 768, 1440]) {
   await p.waitForURL("**/kontakt");
   check("menu link navigates", true);
   check("form slot has fallback", await p.locator("[data-ghl-form-fallback]").isVisible());
+  await p.close();
+}
+// Service details open from a hash link
+{
+  const p = await b.newPage(); watch(p);
+  await p.goto(base + "/teenused#puksiirabi", { waitUntil: "networkidle" });
+  check("teenused#puksiirabi opens its details", await p.evaluate(() => document.querySelector("#puksiirabi [data-service-details]")?.open === true));
+  check("other services stay closed", await p.evaluate(() => document.querySelector("#haagisveod [data-service-details]")?.open === false));
   await p.close();
 }
 // Reduced motion
