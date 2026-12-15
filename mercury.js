@@ -807,7 +807,19 @@ function initTilt(scope = document) {
     document.querySelectorAll("[data-orbit]").forEach(function (el) { window.MercuryOrbit(el); });
   }
 
-  function init() { header(); hero(); orbit(); filmband(); chapters(); tabs(); fleet(); reach(); truck3d(); if (window.MercuryTilt) window.MercuryTilt(); }
+  function serviceHash() {
+    if (!document.querySelector("[data-service-details]")) return;
+    var open = function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var li = id && document.getElementById(id);
+      var d = li && li.querySelector("[data-service-details]");
+      if (d) d.open = true;
+    };
+    open();
+    window.addEventListener("hashchange", open);
+  }
+
+  function init() { serviceHash(); header(); hero(); orbit(); filmband(); chapters(); tabs(); fleet(); reach(); truck3d(); if (window.MercuryTilt) window.MercuryTilt(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
