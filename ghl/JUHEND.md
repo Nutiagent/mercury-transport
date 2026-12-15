@@ -60,7 +60,7 @@ Lehtede omavahelised lingid eeldavad just neid teid. Kui mõnda teed muudad, tul
 ## 4. Domeen
 
 1. Ühenda domeen: **Settings → Domains**.
-2. Anna domeen mulle (või käivita `SITE_URL=https://domeen.ee npm run ghl`) ja kleebi plokid uuesti. Domeeni on vaja otsingumootorite struktureeritud andmete (JSON-LD) jaoks. Praegu on seal ajutine `https://SINU-DOMEEN.ee`.
+2. Anna domeen mulle (või käivita `SITE_URL=https://domeen.ee npm run ghl`) ja kleebi plokid uuesti. Domeeni on vaja otsingumootorite struktureeritud andmete (JSON-LD) jaoks. Praegu on seal ajutine `https://mercurytransport.ee`.
 
 ## 5. Kust pildid ja videod tulevad
 
