@@ -28,7 +28,7 @@ const pages = [
 ];
 // The preview wraps each block like a GHL page does (padded, centered, transformed section + GHL's own unlayered
 // CSS), so the tests catch GHL layout clashes locally.
-const GHL_SIM_CSS = `<style>.w-full{width:100%}.flex{display:flex}a{color:#188bf6}</style>`;
+const GHL_SIM_CSS = `<style>.w-full{width:100%}.flex{display:flex}a{color:#188bf6}.c-custom-code a,.c-custom-code a:visited{color:#188bf6}</style>`;
 const ghlSim = (body) =>
   `<div class="hl_page-creator--section"><div class="c-section c-wrapper" style="padding:60px 0;transform:translateZ(0)"><div class="inner" style="max-width:1170px;margin:0 auto;padding:0 75px"><div class="c-row"><div class="c-column"><div class="c-custom-code">${body}</div></div></div></div></div></div>`;
 // GHL can paint the block before the head CSS arrives. Unstyled, the photos render at full size, and phones
@@ -158,6 +158,10 @@ css += `
 /* GHL wrapper reset: let the page own the full width */
 #mercury-root{visibility:visible!important;animation:none!important}
 html,body{overflow-x:clip}
+/* GHL (and iOS Safari for phone numbers) colour links blue; give links their own colour back. (1,0,2) beats GHL's
+   element and single-id rules but stays below our scoped utilities (1,1,0), so text-* classes still apply. */
+html body #mercury-root :where(a,a:link,a:visited,a:hover,a:active,a:focus){color:inherit;text-decoration-color:currentColor;-webkit-tap-highlight-color:transparent}
+html body #mercury-root :where(a[href^="tel:"]){color:inherit}
 #mercury-root{display:block;width:100%;background:var(--color-ink);color:var(--color-bone)}
 .hl_page-preview--content .c-custom-code, .hl_page-preview--content .c-custom-code > div{padding:0!important;margin:0!important;max-width:none!important}
 `;
@@ -181,7 +185,7 @@ const js = fs.readFileSync(path.join(out, "mercury.js"), "utf8");
 
 fs.writeFileSync(
   path.join(out, "head.html"),
-  `<!-- Mercury Transport: paste into GHL → Website → Settings → Head tracking code (once, for all pages) -->\n${FONTS}\n<link rel="stylesheet" href="${ASSET_BASE}mercury.css">\n<script defer src="${ASSET_BASE}mercury.js"></script>\n`,
+  `<!-- Mercury Transport: paste into GHL → Website → Settings → Head tracking code (once, for all pages) -->\n<meta name="format-detection" content="telephone=no">\n${FONTS}\n<link rel="stylesheet" href="${ASSET_BASE}mercury.css">\n<script defer src="${ASSET_BASE}mercury.js"></script>\n`,
 );
 fs.writeFileSync(
   path.join(out, "head-inline.html"),

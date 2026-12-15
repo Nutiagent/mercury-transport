@@ -43,6 +43,7 @@ for (const w of [390, 768, 1440]) {
   await p.evaluate(() => window.scrollTo(0, 1200)); await p.waitForTimeout(300);
   check("GHL frame: header stays at the top of the window", await p.evaluate(() => Math.abs(document.querySelector("header").getBoundingClientRect().top) < 1));
   await p.evaluate(() => window.scrollTo(0, 0));
+  check("GHL frame: no blue GHL link colour", await p.evaluate(() => [...document.querySelectorAll("#mercury-root a")].every((a) => getComputedStyle(a).color !== "rgb(24, 139, 246)")));
   check("hero: brand film first, with h1 and call", await p.evaluate(() => { const h = document.querySelector("main [data-filmband], [data-filmband]"); return h.hasAttribute("data-film-hero") && !!h.querySelector("h1") && !!h.querySelector("a[href^='tel:']") && h.querySelector("video").dataset.srcDesktop.includes("hq-film-1080"); }));
   await p.waitForFunction(() => { const v = document.querySelector("[data-film-hero] video"); return v && !v.paused && v.currentTime > 0.3; }, null, { timeout: 30000 }).catch(() => {});
   check("hero: film plays at once", await p.evaluate(() => !document.querySelector("[data-film-hero] video").paused));

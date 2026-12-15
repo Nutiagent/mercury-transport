@@ -3,5 +3,9 @@
 /* GHL wrapper reset: let the page own the full width */
 #mercury-root{visibility:visible!important;animation:none!important}
 html,body{overflow-x:clip}
+/* GHL (and iOS Safari for phone numbers) colour links blue; give links their own colour back. (1,0,2) beats GHL's
+   element and single-id rules but stays below our scoped utilities (1,1,0), so text-* classes still apply. */
+html body #mercury-root :where(a,a:link,a:visited,a:hover,a:active,a:focus){color:inherit;text-decoration-color:currentColor;-webkit-tap-highlight-color:transparent}
+html body #mercury-root :where(a[href^="tel:"]){color:inherit}
 #mercury-root{display:block;width:100%;background:var(--color-ink);color:var(--color-bone)}
 .hl_page-preview--content .c-custom-code, .hl_page-preview--content .c-custom-code > div{padding:0!important;margin:0!important;max-width:none!important}
