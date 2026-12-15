@@ -32,6 +32,7 @@ export const site = {
   /** Old site: vehicles and construction equipment covered by transport liability insurance. */
   liabilityInsured: true,
   facebook: "https://www.facebook.com/puksiiriabi",
+  tiktok: "https://www.tiktok.com/@mercury.transporta",
   locale: "et_EE",
   defaultTitle: "Mercury Transport — puksiirabi ja veod üle Eesti",
   defaultDescription:

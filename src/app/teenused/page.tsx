@@ -78,6 +78,33 @@ export default function ServicesPage() {
         </ul>
       </section>
 
+      <section aria-labelledby="prices-title" className="border-t border-line bg-carbon py-20 md:py-28">
+        <div className="wrap grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="prices-title" className="display text-[clamp(2.2rem,5vw,3.8rem)]">
+              Hinnad
+            </h2>
+            <p className="mt-5 max-w-sm text-lg leading-relaxed text-bone-dim text-pretty">
+              Hind koosneb läbitud kilomeetritest ja tööajast. Täpse summa ütleme enne, kui midagi kinnitad.
+            </p>
+          </div>
+          <dl className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+            {[
+              ["Suured autod", "1,5 € / km", "+ 50 € / tund"],
+              ["Väike treiler", "1,2 € / km", "+ 40 € / tund"],
+            ].map(([name, km, hour]) => (
+              <div key={name} className="bg-ink p-6 md:p-8">
+                <dt className="label text-steel">{name}</dt>
+                <dd className="mt-4">
+                  <span className="display block text-[clamp(2rem,4vw,3rem)]">{km}</span>
+                  <span className="mt-1 block text-xl text-bone-dim">{hour}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       <CtaBand />
       <JsonLd data={breadcrumbJsonLd([{ name: "Avaleht", path: "/" }, { name: "Teenused", path: "/teenused" }])} />
     </>

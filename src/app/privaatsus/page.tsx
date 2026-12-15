@@ -33,7 +33,7 @@ export default function PrivacyPage() {
             <H2>Vastutav töötleja</H2>
             <p>
               <strong>{site.legalName}</strong>, Tallinn. Küsimuste korral kirjuta{" "}
-              <a href={`mailto:${site.email}`}>{site.email}</a> või helista <a href={site.phone.href}>{site.phone.display}</a>.
+              <a href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
 
             <H2>Milliseid andmeid päringuvorm kogub</H2>

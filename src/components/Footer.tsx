@@ -56,8 +56,7 @@ export function Footer() {
         </nav>
 
         <div className="lg:col-span-3">
-          <p className="label text-steel">Rekvisiidid</p>
-          <dl className="mt-4 space-y-3 text-sm text-bone-dim">
+          <dl className="space-y-3 text-sm text-bone-dim">
             <div>
               <dt className="sr-only">Ärinimi</dt>
               <dd className="text-bone">{site.legalName}</dd>
@@ -71,8 +70,11 @@ export function Footer() {
               </dd>
             </div>
           </dl>
-          <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm text-bone-dim hover:text-bone">
+          <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="mt-5 flex min-h-10 items-center gap-2 text-sm text-bone-dim hover:text-bone">
             Facebook <span aria-hidden>↗</span>
+          </a>
+          <a href={site.tiktok} target="_blank" rel="noopener noreferrer" className="mt-1 flex min-h-10 items-center gap-2 text-sm text-bone-dim hover:text-bone">
+            TikTok @mercury.transporta <span aria-hidden>↗</span>
           </a>
         </div>
       </div>

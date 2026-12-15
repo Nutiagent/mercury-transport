@@ -28,7 +28,7 @@ export function organizationJsonLd() {
           closes: "23:59",
         }
       : undefined,
-    sameAs: [site.facebook],
+    sameAs: [site.facebook, site.tiktok],
   };
 }
 
