@@ -110,6 +110,12 @@ function meta(html) {
   };
 }
 
+// jsDelivr refuses a GitHub repo whose files total over 50 MB (403 "Package size exceeded"), which would leave GHL unstyled.
+try {
+  const { execSync } = await import("child_process");
+  const bytes = execSync("git ls-tree -r -l HEAD", { encoding: "utf8" }).split("\n").reduce((n, l) => n + (Number(l.split(/\s+/)[3]) || 0), 0);
+  if (bytes > 45 * 1048576) console.warn(`! Repo is ${(bytes / 1048576).toFixed(1)} MB; jsDelivr stops serving it above 50 MB`);
+} catch {}
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "pages"), { recursive: true });
 fs.mkdirSync(path.join(out, "preview"), { recursive: true });
